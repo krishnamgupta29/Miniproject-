@@ -1,0 +1,272 @@
+{
+  "generated_from": "docs/RESULTS.md",
+  "evaluated_date": "2026-11-26",
+  "fdi_numbering": {
+    "metric": "End-to-End Exact FDI Accuracy",
+    "value": "94.87%",
+    "numeric_value": 94.87,
+    "unit": "%",
+    "recall_iou_04": "99.56%",
+    "matched_accuracy": "95.29%",
+    "quadrant_accuracy": "99.74%",
+    "position_accuracy": "95.55%",
+    "per_position_accuracy": [
+      {
+        "position": "Pos 1 (Central)",
+        "accuracy": 98.93
+      },
+      {
+        "position": "Pos 2 (Lateral)",
+        "accuracy": 97.84
+      },
+      {
+        "position": "Pos 3 (Canine)",
+        "accuracy": 96.55
+      },
+      {
+        "position": "Pos 4 (1st Premolar)",
+        "accuracy": 94.2
+      },
+      {
+        "position": "Pos 5 (2nd Premolar)",
+        "accuracy": 94.81
+      },
+      {
+        "position": "Pos 6 (1st Molar)",
+        "accuracy": 92.36
+      },
+      {
+        "position": "Pos 7 (2nd Molar)",
+        "accuracy": 91.33
+      },
+      {
+        "position": "Pos 8 (3rd Molar)",
+        "accuracy": 98.67
+      }
+    ],
+    "n": 2729,
+    "exact_count": 2589,
+    "radiographs": 96,
+    "wilson_ci_95": "93.98% \u2013 95.64%",
+    "wilson_ci_low": 93.98,
+    "wilson_ci_high": 95.64,
+    "ci_note": "95% Wilson score CI on 2,589 / 2,729 teeth (z = 1.96).",
+    "dataset_split": "DENTEX quadrant_enumeration test split (96 radiographs, n=2,729 teeth, seed 42)",
+    "caveat": "Measured on DENTEX test split; not measured on clinic data or pediatric/heavily restored dentition.",
+    "reproduction": ".venv\\Scripts\\python.exe ml/eval_current_fdi_checkpoint.py"
+  },
+  "pathology_segmentation": {
+    "metric": "Static QDQ INT8 Mask mAP50",
+    "value": "0.4253",
+    "numeric_value": 0.4253,
+    "unit": "",
+    "baseline_fp32_onnx_map50": "0.4420",
+    "baseline_fp32_pytorch_map50": "0.4431",
+    "training_epoch25_map50": "0.4460",
+    "map_drop": "-0.0167",
+    "ci_status": "CI not computed",
+    "ci_note": "CI not computed for Mask mAP50 (requires image-level bootstrap over PR curves).",
+    "n": 689,
+    "radiographs": 141,
+    "dataset_split": "DENTEX 4-class validation split (141 radiographs, n=689 instances; measured 2026-11-26)",
+    "caveat": "Held-out DENTEX val split: ONNX Static QDQ INT8 = 0.4253, ONNX FP32 = 0.4420, PyTorch FP32 = 0.4431 (training epoch 25 logged 0.4460). Selected on validation split.",
+    "per_class_instances": {
+      "impacted_tooth": 109,
+      "caries": 427,
+      "periapical_lesion": 32,
+      "deep_caries": 121
+    },
+    "per_class_mask_map50": {
+      "impacted_tooth": "0.8423",
+      "deep_caries": "0.3997",
+      "caries": "0.3189",
+      "periapical_lesion": "0.1402"
+    },
+    "reproduction": ".venv\\Scripts\\python.exe ml/evaluate_static_int8_quantization.py"
+  },
+  "segmenter_latency": {
+    "metric": "INT8 Segmentation Median CPU Latency",
+    "value": "35.99 ms",
+    "numeric_value": 35.99,
+    "unit": " ms",
+    "p95": "48.72 ms",
+    "measured_2026_11_26_median_ms": "44.98 ms",
+    "measured_2026_11_26_p95_ms": "50.61 ms",
+    "hardware": "Intel Core i5-13420H CPU (ONNX Runtime CPUExecutionProvider)",
+    "caveat": "Forward-pass inference only on CPU; 35.99 ms in benchmark_onnx_opt.py, 44.98 ms on 2026-11-26 during evaluate_static_int8_quantization.py.",
+    "reproduction": ".venv\\Scripts\\python.exe ml/benchmark_onnx_opt.py"
+  },
+  "pipeline_latency": {
+    "metric": "End-to-End Pipeline Median Latency (CPU)",
+    "value": "4.49 s",
+    "numeric_value": 4.49,
+    "unit": " s",
+    "p95": "4.69 s",
+    "n": 10,
+    "dataset_split": "10 real OPG radiographs (CPU-only)",
+    "caveat": "Covers image preprocessing, pathology detection, FDI numbering, and overlay rendering on CPU.",
+    "reproduction": ".venv\\Scripts\\python.exe ml/benchmark_task8_pipeline_latency.py"
+  },
+  "case_timings": {
+    "machine": "13th Gen Intel Core i5-13420H (CPU-only ONNX + CPU Ollama qwen2.5:3b)",
+    "measured_date": "2026-11-24",
+    "source": "docs/RESULTS.md \u00a75B (scratch/task_g2_timings.json)",
+    "representative_case": "sample_opg_1.png (CASE-F0E8C0F8, 6 findings)",
+    "upload_ms": 454.61,
+    "analysis_ms": 2190.08,
+    "segmenter_forward_ms": 35.99,
+    "narrative_ms": 27523.99,
+    "pdf_ms": 979.47,
+    "total_ms": 31148.15,
+    "all_samples": [
+      {
+        "filename": "sample_opg_1.png",
+        "study_id": "CASE-F0E8C0F8",
+        "findings_count": 6,
+        "upload_ms": 454.61,
+        "analysis_ms": 2190.08,
+        "narrative_ms": 27523.99,
+        "pdf_ms": 979.47,
+        "total_ms": 31148.15
+      },
+      {
+        "filename": "sample_opg_2.png",
+        "study_id": "CASE-6517D197",
+        "findings_count": 9,
+        "upload_ms": 555.53,
+        "analysis_ms": 3679.56,
+        "narrative_ms": 39094.88,
+        "pdf_ms": 1182.0,
+        "total_ms": 44511.98
+      },
+      {
+        "filename": "sample_opg_3.png",
+        "study_id": "CASE-0E30302A",
+        "findings_count": 7,
+        "upload_ms": 660.53,
+        "analysis_ms": 2978.62,
+        "narrative_ms": 33830.19,
+        "pdf_ms": 1293.84,
+        "total_ms": 38763.18
+      }
+    ]
+  },
+  "narrative_synthesis": {
+    "metric": "Narrative Checker First-Attempt Pass (CPU)",
+    "value": "86.0%",
+    "numeric_value": 86.0,
+    "unit": "%",
+    "first_attempt_count": "43 / 50",
+    "exact_count": 43,
+    "wilson_ci_95": "73.81% \u2013 93.05%",
+    "wilson_ci_low": 73.81,
+    "wilson_ci_high": 93.05,
+    "ci_note": "95% Wilson score CI on 43 / 50 scenarios (z = 1.96).",
+    "completeness_rate": "100.0%",
+    "undetected_hallucinations": "0 (0.0%)",
+    "fallback_count": "7 / 50 (14.0%)",
+    "median_latency_cpu": "25.95 s",
+    "median_latency_gpu": "3.16 s",
+    "n": 50,
+    "dataset_split": "50 clinical test scenarios (Ollama qwen2.5:3b, CPU)",
+    "caveat": "7/50 triggered safe deterministic fallback due to omissions; 0 undetected hallucinations caught by rule checker; every claim needs the dentist.",
+    "reproduction": ".venv\\Scripts\\python.exe ml/eval_task4_ollama_50_scenarios.py"
+  },
+  "limits": [
+    "Bone loss is not automatically detected on OPG; DENTEX contains no CEJ or alveolar crestal bone annotations. On IOPA, radiographic bone level needs clinical probing and is not a periodontal diagnosis.",
+    "Root canal (OPG) is a rule-based suspected-failure flag only; no dedicated OPG RCT detector is in the default flow.",
+    "No patient identifiers exist in DenPAR or RCT-PEARL; splits were grouped by image similarity (987 clusters for 1,000 DenPAR images, 1,232 for 1,311 RCT-PEARL images), so films of the same patient may appear in both train and test; reported numbers may be optimistic.",
+    "IOPA models were trained on small single-source datasets (1,000 DenPAR, 1,311 RCT-PEARL); stage accuracy is 76.63% with weakest performance in the 15-33% band (F1 0.5882).",
+    "On IOPA, voids detection is borderline (gate result depends on the segmentation model: passes under n-seg, fails under s-seg); lateral adaptation and coronal restoration failed validation and are not shown.",
+    "No automatic tooth numbering, caries detection, or periapical-lesion detection on IOPA; dentist selects FDI manually.",
+    "Trained on DENTEX OPG and DenPAR/RCT-PEARL IOPA datasets only; prospective clinic data and paediatric dentition are untested.",
+    "OPG periapical lesion mask sensitivity is low (0.1402 Mask mAP50, n=32 val); caries is 0.3189 (n=427). Chairside confirmation required.",
+    "Narrative is drafted by a 3B local language model (qwen2.5:3b) with a rule-based checker; every claim needs the dentist.",
+    "Local SQLite database (data/dentrace.db) is not encrypted by default.",
+    "Academic prototype, not a certified medical device (FDA, CE, or EU MDR)."
+  ],
+  "iopa": {
+    "bone_level": {
+      "model_id": "iopa-denpar-pose-960",
+      "formula": "axis_proj",
+      "test_mae_pct": 5.882,
+      "test_mae_ci95": [
+        5.351,
+        6.432
+      ],
+      "test_mae_ci95_clustered": [
+        5.185,
+        6.662
+      ],
+      "median_baseline_mae_pct": 11.225,
+      "stage_accuracy_pct": 76.63,
+      "stage_accuracy_ci95_clustered": [
+        72.74,
+        80.73
+      ],
+      "majority_baseline_acc_pct": 56.09,
+      "abstention_rate_pct": 6.99,
+      "n_eval_sides": 599,
+      "n_valid_sides": 644,
+      "dataset_split": "DenPAR held-out test split (n=150 images, seed 42)"
+    },
+    "rct_segmentation": {
+      "model_id": "iopa-rct-pearl-seg-n-640",
+      "mask_map50_pt": 0.9058,
+      "mask_map50_onnx_fp32": 0.911,
+      "treated_tooth_mask_map50": 0.972,
+      "root_filling_mask_map50": 0.8396,
+      "n_images": 196,
+      "dataset_split": "RCT-PEARL held-out test split (VAL-selected n-seg, seed 42)"
+    },
+    "filling_quality_advisory_e2e": {
+      "model_id": "iopa-rct-filling-quality-resnet18",
+      "n_matched_fillings": 315,
+      "obturation_length_inadequate": {
+        "e2e_f1": 0.7596,
+        "all_positive_baseline_f1": 0.6154,
+        "f1_lift": 0.1442,
+        "pr_auc": 0.7268,
+        "pr_auc_ci95_clustered": [
+          0.6484,
+          0.8126
+        ],
+        "display_gate": "PASS (advisory)"
+      },
+      "voids_present": {
+        "e2e_f1": 0.5477,
+        "all_positive_baseline_f1": 0.425,
+        "f1_lift": 0.1227,
+        "pr_auc": 0.5283,
+        "pr_auc_ci95_clustered": [
+          0.4138,
+          0.6514
+        ],
+        "display_gate": "PASS (advisory)"
+      }
+    },
+    "patient_grouping_limitation": "No patient identifiers exist in DenPAR or RCT-PEARL; splits were grouped by image similarity (MD5 and perceptual hash: 987 clusters for 1000 images, 1232 for 1311), so films of the same patient may appear in both train and test; reported numbers may be optimistic.",
+    "licences": {
+      "denpar": "CC BY 4.0 \u2014 Rasnayaka et al., Scientific Data 12, 1615 (2025)",
+      "rct_pearl": "CC BY 4.0 \u2014 Zenodo record 24033967",
+      "ultralytics": "AGPL-3.0",
+      "resnet18_imagenet1k_v1": "torchvision BSD-3-Clause (ImageNet dataset terms apply to pretraining images)"
+    },
+    "full_pipeline_latency_cpu": {
+      "n": 10,
+      "timestamp_utc": "2026-11-27T05:21:36.539030+00:00",
+      "upload_median_ms": 694.26,
+      "pose_median_ms": 311.56,
+      "seg_median_ms": 429.33,
+      "crops_median_ms": 7.6,
+      "classifier_median_ms": 67.8,
+      "overlay_median_ms": 894.81,
+      "pdf_median_ms": 1089.06,
+      "analysis_median_ms": 1745.09,
+      "analysis_p95_ms": 2364.58,
+      "full_pipeline_median_ms": 3630.78,
+      "full_pipeline_p95_ms": 4326.34,
+      "reproduction": ".venv\\Scripts\\python.exe ml/iopa/bench_iopa_pipeline_latency.py"
+    }
+  }
+}

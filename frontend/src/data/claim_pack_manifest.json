@@ -1,0 +1,44 @@
+{
+  "study_id": "CASE-33422621",
+  "patient_anonymous_id": "DEMO-001",
+  "source_radiograph": "samples/sample_opg_1.png",
+  "page_count": 6,
+  "pages": [
+    {
+      "page": 1,
+      "url": "/assets/screenshots/claim_page_1.webp",
+      "width": 1347,
+      "height": 1743
+    },
+    {
+      "page": 2,
+      "url": "/assets/screenshots/claim_page_2.webp",
+      "width": 1347,
+      "height": 1743
+    },
+    {
+      "page": 3,
+      "url": "/assets/screenshots/claim_page_3.webp",
+      "width": 1347,
+      "height": 1743
+    },
+    {
+      "page": 4,
+      "url": "/assets/screenshots/claim_page_4.webp",
+      "width": 1347,
+      "height": 1743
+    },
+    {
+      "page": 5,
+      "url": "/assets/screenshots/claim_page_5.webp",
+      "width": 1347,
+      "height": 1743
+    },
+    {
+      "page": 6,
+      "url": "/assets/screenshots/claim_page_6.webp",
+      "width": 1347,
+      "height": 1743
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+@import '@fontsource-variable/source-serif-4/standard.css';
+@import '@fontsource-variable/source-serif-4/standard-italic.css';
+@import '@fontsource-variable/source-sans-3/wght.css';
+@import '@fontsource-variable/source-sans-3/wght-italic.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+@import '@fontsource/ibm-plex-mono/latin-600.css';
+
+:root {
+  --font-display: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
+  --font-serif: var(--font-display);
+  --font-sans: 'Source Sans 3 Variable', 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius: var(--radius-md);
+  --header-height: 60px;
+
+  /* Radiograph clinical viewer (always dark in both themes) */
+  --viewer: #0A1114;
+  --viewer-bg: var(--viewer);
+  --viewer-panel: #101B20;
+  --viewer-rule: #24373E;
+  --viewer-ink: #E6EFEE;
+  --viewer-muted: #9DB0B2;
+
+  /* Okabe-Ito pathology palette (strictly inside radiograph viewer & tooth markers) */
+  --pathology-deep-caries: #D55E00;
+  --pathology-caries: #E69F00;
+  --pathology-periapical: #56B4E9;
+  --pathology-impacted: #CC79A7;
+
+  /* Hairlines & restrained elevations */
+  --border-hairline: 1px solid var(--rule);
+  --border-control: 1px solid var(--border-ui);
+  --shadow-subtle: 0 1px 2px rgba(17, 34, 43, 0.08);
+}
+
+/* Light-first Theme: "clinic" */
+:root,
+[data-theme="light"] {
+  --bg: #F4F7F7;
+  --surface: #FFFFFF;
+  --surface-2: #ECF2F2;
+  --surface-raised: #FFFFFF;
+  --ink: #11222B;
+  --muted: #4A5D66;
+  --rule: #D5DEDF;
+  --rule-subtle: #E4ECEC;
+  --border-ui: #7E8E95;
+
+  --primary: #0C5C63;
+  --primary-hover: #08454A;
+  --primary-contrast: #FFFFFF;
+  --tint: #E3EEEE;
+  --signal: #B3361F;
+
+  /* Legacy alias mappings so workspace panels inherit v4 clinical look */
+  --accent: var(--primary);
+  --accent-hover: var(--primary-hover);
+  --accent-ink: var(--primary-contrast);
+  --accent-soft: var(--tint);
+  --warning-vermillion: var(--signal);
+
+  --surface-canvas: var(--bg);
+  --surface-panel: var(--surface);
+  --surface-panel-alt: var(--surface-2);
+  --surface-border: var(--rule);
+  --surface-border-strong: var(--border-ui);
+  --text-primary: var(--ink);
+  --text-secondary: var(--muted);
+  --text-muted: var(--muted);
+
+  --dark-viewport-bg: var(--viewer);
+  --dark-viewport-panel: var(--viewer-panel);
+  --dark-viewport-surface: var(--viewer);
+  --dark-viewport-border: var(--viewer-rule);
+  --dark-viewport-text: var(--viewer-ink);
+  --dark-viewport-muted: var(--viewer-muted);
+}
+
+/* Dark Theme: "operatory" */
+[data-theme="dark"] {
+  --bg: #0A1418;
+  --surface: #101C22;
+  --surface-2: #16252C;
+  --surface-raised: #16252C;
+  --ink: #E6EFEE;
+  --muted: #9DB0B2;
+  --rule: #22343A;
+  --rule-subtle: #1A2B30;
+  --border-ui: #5A727A;
+
+  --primary: #5CCBC6;
+  --primary-hover: #7ED9D5;
+  --primary-contrast: #08262A;
+  --tint: #12262B;
+  --signal: #FF8F70;
+
+  --accent: var(--primary);
+  --accent-hover: var(--primary-hover);
+  --accent-ink: var(--primary-contrast);
+  --accent-soft: var(--tint);
+  --warning-vermillion: var(--signal);
+
+  --surface-canvas: var(--bg);
+  --surface-panel: var(--surface);
+  --surface-panel-alt: var(--surface-2);
+  --surface-border: var(--rule);
+  --surface-border-strong: var(--border-ui);
+  --text-primary: var(--ink);
+  --text-secondary: var(--muted);
+  --text-muted: var(--muted);
+
+  --dark-viewport-bg: var(--viewer);
+  --dark-viewport-panel: var(--viewer-panel);
+  --dark-viewport-surface: var(--viewer);
+  --dark-viewport-border: var(--viewer-rule);
+  --dark-viewport-text: var(--viewer-ink);
+  --dark-viewport-muted: var(--viewer-muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A1418;
+    --surface: #101C22;
+    --surface-2: #16252C;
+    --surface-raised: #16252C;
+    --ink: #E6EFEE;
+    --muted: #9DB0B2;
+    --rule: #22343A;
+    --rule-subtle: #1A2B30;
+    --border-ui: #5A727A;
+
+    --primary: #5CCBC6;
+    --primary-hover: #7ED9D5;
+    --primary-contrast: #08262A;
+    --tint: #12262B;
+    --signal: #FF8F70;
+
+    --accent: var(--primary);
+    --accent-hover: var(--primary-hover);
+    --accent-ink: var(--primary-contrast);
+    --accent-soft: var(--tint);
+    --warning-vermillion: var(--signal);
+
+    --surface-canvas: var(--bg);
+    --surface-panel: var(--surface);
+    --surface-panel-alt: var(--surface-2);
+    --surface-border: var(--rule);
+    --surface-border-strong: var(--border-ui);
+    --text-primary: var(--ink);
+    --text-secondary: var(--muted);
+    --text-muted: var(--muted);
+
+    --dark-viewport-bg: var(--viewer);
+    --dark-viewport-panel: var(--viewer-panel);
+    --dark-viewport-surface: var(--viewer);
+    --dark-viewport-border: var(--viewer-rule);
+    --dark-viewport-text: var(--viewer-ink);
+    --dark-viewport-muted: var(--viewer-muted);
+  }
+}
+
+/* Restraint link draw-in hairline underline */
+.link-draw {
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+  display: inline-block;
+}
+.link-draw::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-draw:hover::after,
+.link-draw:focus-visible::after {
+  transform: scaleX(1);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}

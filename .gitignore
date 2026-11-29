@@ -1,0 +1,114 @@
+# Bytecode & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Node & Frontend
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+*.local
+
+# Sensitive Information & Credentials
+.env
+*.env
+!.env.example
+*.pem
+*.key
+kaggle.json
+
+# Databases & Patient Data (STRICT CLINICAL PRIVACY RULE)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+dentrace.db
+data/*
+!data/.gitkeep
+
+# Medical Images & Archives
+*.dcm
+*.dicom
+*.tiff
+*.tif
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.bmp
+*.zip
+*.tar.gz
+*.7z
+!samples/
+!samples/*.png
+!samples/LICENSE.md
+!samples/iopa/
+!samples/iopa/*.jpg
+!samples/iopa/LICENSE.md
+!frontend/public/assets/sample_opg_*.png
+!frontend/public/assets/screenshots/
+!frontend/public/assets/screenshots/*.webp
+
+# Model Weights & Binary Checkpoints (Strictly local)
+models/*
+!models/.gitkeep
+!models/README.md
+ml/models/*
+!ml/models/.gitkeep
+!ml/models/README.md
+ml/weights/*
+!ml/weights/.gitkeep
+ml/runs/*
+ml/checkpoints/*
+!ml/checkpoints/.gitkeep
+*.pt
+*.pth
+*.onnx
+*.bin
+*.engine
+*.safetensors
+
+# Generated Reports & PDFs
+reports/generated/*
+!reports/generated/.gitkeep
+*.pdf
+
+# Datasets & Training Data
+datasets/
+training_data/
+training_data.zip
+validation_data.zip
+ml/datasets/*
+!ml/datasets/.gitkeep
+!ml/datasets/README.md
+
+# Scratch & Archive
+scratch/
+archive/
+
+# Runs & Caches
+runs/
+ml/runs/*
+caches/
+*.cache
+
+# IDE & OS Files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

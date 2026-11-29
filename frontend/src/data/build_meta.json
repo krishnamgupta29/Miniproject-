@@ -1,0 +1,34 @@
+{
+  "app_name": "DENTRACE",
+  "version": "0.1.0",
+  "commit_hash": "0ac99dc",
+  "build_date": "2026-11-29",
+  "latest_commit_date": "2026-11-24",
+  "team": "Team XYNPASE, GLA University",
+  "repo_url": null,
+  "issues_url": null,
+  "contact_email": null,
+  "has_license_file": false,
+  "commits": [
+    {
+      "hash": "0ac99dc",
+      "date": "2026-11-24",
+      "subject": "feat: complete empirical clinical evaluation, release packaging, and demo readiness"
+    },
+    {
+      "hash": "6ec3de5",
+      "date": "2026-11-24",
+      "subject": "DENTRACE: Clean project reorganization \u2014 frontend, backend, ml, and tests"
+    },
+    {
+      "hash": "1e5c85d",
+      "date": "2026-10-19",
+      "subject": "Level 1: Core Foundation & Data Integration (FastAPI, SQLite/Alembic, DENTEX extraction, 33/33 tests passed)"
+    },
+    {
+      "hash": "a72db85",
+      "date": "2026-10-18",
+      "subject": "Level 0: Technical research, environment audit, dataset licensing, architecture, and safety baseline"
+    }
+  ]
+}

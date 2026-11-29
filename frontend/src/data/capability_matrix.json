@@ -1,0 +1,179 @@
+{
+  "generated_from": [
+    "config/model_manifest.json",
+    "frontend/src/data/results.json"
+  ],
+  "rows": [
+    {
+      "key": "caries",
+      "label": "Caries",
+      "opg": {
+        "state": "filled",
+        "metric": "Mask mAP50 0.3189 (n=427 val)",
+        "source": "dentex-yolov8n-seg-static-qdq-int8 + results.json"
+      },
+      "iopa": {
+        "state": "empty",
+        "metric": "Not supported on IOPA (no caries detection on IOPA).",
+        "source": "Modality gate"
+      },
+      "bitewing": {
+        "state": "empty",
+        "metric": "Not supported: no bitewing dataset annotations or checkpoints in manifest.",
+        "source": "Modality gate"
+      }
+    },
+    {
+      "key": "deep_caries",
+      "label": "Deep caries",
+      "opg": {
+        "state": "filled",
+        "metric": "Mask mAP50 0.3997 (n=121 val)",
+        "source": "dentex-yolov8n-seg-static-qdq-int8 + results.json"
+      },
+      "iopa": {
+        "state": "empty",
+        "metric": "Not supported on IOPA (no deep caries detection on IOPA).",
+        "source": "Modality gate"
+      },
+      "bitewing": {
+        "state": "empty",
+        "metric": "Not supported: no bitewing dataset annotations or checkpoints in manifest.",
+        "source": "Modality gate"
+      }
+    },
+    {
+      "key": "periapical_lesion",
+      "label": "Periapical lesion",
+      "opg": {
+        "state": "filled",
+        "metric": "Mask mAP50 0.1402 (n=32 val; low recall)",
+        "source": "dentex-yolov8n-seg-static-qdq-int8 + results.json"
+      },
+      "iopa": {
+        "state": "empty",
+        "metric": "Not supported on IOPA (no periapical-lesion detection on IOPA).",
+        "source": "Modality gate"
+      },
+      "bitewing": {
+        "state": "empty",
+        "metric": "Not supported: no bitewing dataset annotations or checkpoints in manifest.",
+        "source": "Modality gate"
+      }
+    },
+    {
+      "key": "impacted_tooth",
+      "label": "Impacted tooth",
+      "opg": {
+        "state": "filled",
+        "metric": "Mask mAP50 0.8423 (n=109 val)",
+        "source": "dentex-yolov8n-seg-static-qdq-int8 + results.json"
+      },
+      "iopa": {
+        "state": "empty",
+        "metric": "Not supported on IOPA.",
+        "source": "Modality gate"
+      },
+      "bitewing": {
+        "state": "empty",
+        "metric": "Not supported: no bitewing dataset annotations or checkpoints in manifest.",
+        "source": "Modality gate"
+      }
+    },
+    {
+      "key": "tooth_numbering",
+      "label": "Tooth numbering (FDI 11\u201348)",
+      "opg": {
+        "state": "filled",
+        "metric": "Exact FDI 94.87% (CI 93.98% \u2013 95.64%, n=2729)",
+        "source": "dentex-fdi-yolov8s + results.json"
+      },
+      "iopa": {
+        "state": "half",
+        "metric": "Dentist-selected FDI required (never inferred on IOPA).",
+        "source": "IOPA workflow + ClinicalService FDI gate"
+      },
+      "bitewing": {
+        "state": "empty",
+        "metric": "Not supported: no bitewing dataset annotations or checkpoints in manifest.",
+        "source": "Modality gate"
+      }
+    },
+    {
+      "key": "root_canal_seg",
+      "label": "Root canal treated tooth and filling segmentation",
+      "opg": {
+        "state": "empty",
+        "metric": "Not in default OPG flow.",
+        "source": "OPG default pipeline"
+      },
+      "iopa": {
+        "state": "filled",
+        "metric": "Mask mAP50 0.9058 (.pt) / 0.9110 (ONNX) (n=196 test); obturation length F1 0.7596 (advisory); voids F1 0.5477 (borderline: gate result depends on the segmentation model); lateral adaptation & coronal restoration not shown",
+        "source": "iopa-rct-pearl-seg-n-640 + RESULTS_IOPA.md"
+      },
+      "bitewing": {
+        "state": "empty",
+        "metric": "Not supported: no bitewing dataset annotations or checkpoints in manifest.",
+        "source": "Modality gate"
+      }
+    },
+    {
+      "key": "root_canal_failure_flag",
+      "label": "Root canal: suspected failure flag (rule-based, OPG)",
+      "opg": {
+        "state": "half",
+        "metric": "Rule-based suspected-failure flag only (co-occurring RCT + periapical radiolucency).",
+        "source": "docs/RESULTS.md \u00a710"
+      },
+      "iopa": {
+        "state": "empty",
+        "metric": "Never emits 'failure' on IOPA; obturation length advisory only.",
+        "source": "FaithfulnessChecker + RESULTS_IOPA.md"
+      },
+      "bitewing": {
+        "state": "empty",
+        "metric": "Not supported: no bitewing dataset annotations or checkpoints in manifest.",
+        "source": "Modality gate"
+      }
+    },
+    {
+      "key": "alveolar_bone_loss",
+      "label": "Alveolar bone loss",
+      "opg": {
+        "state": "half",
+        "metric": "Not auto-detected (boneloss baseline blocked); clinician-entered probing_depth_mm >= 4.0 only",
+        "source": "boneloss-pan769-baseline (BLOCKED) + RESULTS.md \u00a711"
+      },
+      "iopa": {
+        "state": "filled",
+        "metric": "Suspected RBL% MAE 5.882% (vs 11.225% baseline), stage acc 76.63% (n=599 sides)",
+        "source": "iopa-denpar-pose-960 + RESULTS_IOPA.md"
+      },
+      "bitewing": {
+        "state": "empty",
+        "metric": "Not supported: no bitewing dataset annotations or checkpoints in manifest.",
+        "source": "Modality gate"
+      }
+    },
+    {
+      "key": "claim_pack",
+      "label": "Claim pack & narrative",
+      "opg": {
+        "state": "half",
+        "metric": "Rule-checked (86.0%, CI 73.81% \u2013 93.05%, n=50); requires dentist confirmation",
+        "source": "ollama-qwen25-3b + results.json"
+      },
+      "iopa": {
+        "state": "half",
+        "metric": "Supported after dentist FDI assignment & confirmation (D4341 / D3346-D3348 gated)",
+        "source": "docs/RESULTS.md \u00a713 + RESULTS_IOPA.md"
+      },
+      "bitewing": {
+        "state": "empty",
+        "metric": "Not supported: no bitewing dataset annotations or checkpoints in manifest.",
+        "source": "Modality gate"
+      }
+    }
+  ]
+}

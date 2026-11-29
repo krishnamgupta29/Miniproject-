@@ -1,0 +1,271 @@
+{
+  "generated_at": "2026-11-29",
+  "npm_lock_total_packages": 136,
+  "python_installed_total": 111,
+  "npm_direct": [
+    {
+      "name": "@fontsource-variable/source-sans-3",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ecosystem": "npm",
+      "url": "git+https://github.com/fontsource/font-files.git",
+      "role": "runtime"
+    },
+    {
+      "name": "@fontsource-variable/source-serif-4",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ecosystem": "npm",
+      "url": "git+https://github.com/fontsource/font-files.git",
+      "role": "runtime"
+    },
+    {
+      "name": "@fontsource/ibm-plex-mono",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "ecosystem": "npm",
+      "url": "git+https://github.com/fontsource/font-files.git",
+      "role": "runtime"
+    },
+    {
+      "name": "axe-core",
+      "version": "4.14.1",
+      "license": "MPL-2.0",
+      "ecosystem": "npm",
+      "url": "https://github.com/dequelabs/axe-core.git",
+      "role": "runtime"
+    },
+    {
+      "name": "gsap",
+      "version": "3.15.1",
+      "license": "Standard 'no charge' license: https://gsap.com/standard-license.",
+      "ecosystem": "npm",
+      "url": "git+https://github.com/greensock/GSAP.git",
+      "role": "runtime"
+    },
+    {
+      "name": "lenis",
+      "version": "1.3.28",
+      "license": "MIT",
+      "ecosystem": "npm",
+      "url": "git+https://github.com/darkroomengineering/lenis.git",
+      "role": "runtime"
+    },
+    {
+      "name": "lucide-react",
+      "version": "0.441.0",
+      "license": "ISC",
+      "ecosystem": "npm",
+      "url": "https://github.com/lucide-icons/lucide.git",
+      "role": "runtime"
+    },
+    {
+      "name": "react",
+      "version": "18.3.1",
+      "license": "MIT",
+      "ecosystem": "npm",
+      "url": "https://github.com/facebook/react.git",
+      "role": "runtime"
+    },
+    {
+      "name": "react-dom",
+      "version": "18.3.1",
+      "license": "MIT",
+      "ecosystem": "npm",
+      "url": "https://github.com/facebook/react.git",
+      "role": "runtime"
+    },
+    {
+      "name": "react-router-dom",
+      "version": "6.30.6",
+      "license": "MIT",
+      "ecosystem": "npm",
+      "url": "https://github.com/remix-run/react-router",
+      "role": "runtime"
+    },
+    {
+      "name": "three",
+      "version": "0.168.0",
+      "license": "MIT",
+      "ecosystem": "npm",
+      "url": "https://github.com/mrdoob/three.js",
+      "role": "runtime"
+    },
+    {
+      "name": "@playwright/test",
+      "version": "1.65.0",
+      "license": "Apache-2.0",
+      "ecosystem": "npm",
+      "url": "git+https://github.com/microsoft/playwright.git",
+      "role": "dev/verification"
+    },
+    {
+      "name": "@types/react",
+      "version": "18.3.31",
+      "license": "MIT",
+      "ecosystem": "npm",
+      "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "role": "dev/verification"
+    },
+    {
+      "name": "@types/react-dom",
+      "version": "18.3.7",
+      "license": "MIT",
+      "ecosystem": "npm",
+      "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "role": "dev/verification"
+    },
+    {
+      "name": "@types/three",
+      "version": "0.168.0",
+      "license": "MIT",
+      "ecosystem": "npm",
+      "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "role": "dev/verification"
+    },
+    {
+      "name": "@vitejs/plugin-react",
+      "version": "4.7.0",
+      "license": "MIT",
+      "ecosystem": "npm",
+      "url": "git+https://github.com/vitejs/vite-plugin-react.git",
+      "role": "dev/verification"
+    },
+    {
+      "name": "typescript",
+      "version": "5.9.3",
+      "license": "Apache-2.0",
+      "ecosystem": "npm",
+      "url": "https://github.com/microsoft/TypeScript.git",
+      "role": "dev/verification"
+    },
+    {
+      "name": "vite",
+      "version": "5.4.21",
+      "license": "MIT",
+      "ecosystem": "npm",
+      "url": "git+https://github.com/vitejs/vite.git",
+      "role": "dev/verification"
+    }
+  ],
+  "python_core": [
+    {
+      "name": "fastapi",
+      "version": "0.146.0",
+      "license": "MIT",
+      "ecosystem": "python"
+    },
+    {
+      "name": "httpx",
+      "version": "0.28.1",
+      "license": "BSD-3-Clause",
+      "ecosystem": "python"
+    },
+    {
+      "name": "numpy",
+      "version": "2.4.6",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "ecosystem": "python"
+    },
+    {
+      "name": "onnxruntime",
+      "version": "1.31.0",
+      "license": "MIT License",
+      "ecosystem": "python"
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "license": "MIT-CMU",
+      "ecosystem": "python"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.1",
+      "license": "MIT",
+      "ecosystem": "python"
+    },
+    {
+      "name": "pydicom",
+      "version": "2.4.5",
+      "license": "MIT License",
+      "ecosystem": "python"
+    },
+    {
+      "name": "pytest",
+      "version": "9.1.1",
+      "license": "MIT",
+      "ecosystem": "python"
+    },
+    {
+      "name": "reportlab",
+      "version": "5.0.1",
+      "license": "BSD license (see license.txt for details), Copyright (c) 2000-2025, ReportLab...",
+      "ecosystem": "python"
+    },
+    {
+      "name": "SQLAlchemy",
+      "version": "2.0.55",
+      "license": "MIT",
+      "ecosystem": "python"
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.54.0",
+      "license": "BSD-3-Clause",
+      "ecosystem": "python"
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Source Serif 4",
+      "package": "@fontsource-variable/source-serif-4",
+      "license": "OFL-1.1",
+      "usage": "Headings and dentrace wordmark"
+    },
+    {
+      "family": "Source Sans 3",
+      "package": "@fontsource-variable/source-sans-3",
+      "license": "OFL-1.1",
+      "usage": "Clinical body text and UI labels"
+    },
+    {
+      "family": "IBM Plex Mono",
+      "package": "@fontsource/ibm-plex-mono",
+      "license": "OFL-1.1",
+      "usage": "FDI numbers, CDT codes, timings, and tabular values"
+    }
+  ],
+  "models_and_assets": [
+    {
+      "name": "BodyParts3D Dental Arch (frontend/public/models/teeth.glb)",
+      "source": "BodyParts3D / Anatomography v4.3 (FMA 3.0), adapted by OrganUI",
+      "license": "CC-BY-SA-2.1-JP",
+      "notes": "Attribution required; 28 named tooth meshes + 4 third molar derivatives."
+    },
+    {
+      "name": "Internal Tooth Cutaway (frontend/public/models/tooth-cutaway.glb)",
+      "source": "Local repository asset",
+      "license": "Academic Prototype (see docs/MODELS.md)",
+      "notes": "Used in Studio 3D Tooth Cutaway View."
+    },
+    {
+      "name": "DENTEX Dataset & Trained YOLOv8 Checkpoints",
+      "source": "DENTEX Challenge 2023 / MICCAI \u2014 Zenodo record 7812323 (arXiv:2305.19112, 2303.06500)",
+      "license": "Zenodo record 7812323 lists CC BY 4.0; some project pages list CC BY-NC-SA; this project follows the stricter terms: attribution, non-commercial use, share-alike.",
+      "notes": "Weights derived from non-commercial data; non-commercial academic use only. See NOTICE.md."
+    },
+    {
+      "name": "Secondary Screener (best.onnx) & Optional Weight (8024.onnx)",
+      "source": "liodon-panoramic-screener (YOLO11n) & nsitnov-8024-seg (YOLOv8x-seg)",
+      "license": "CC-BY-NC 4.0 (liodon) / Apache-2.0 (nsitnov-8024-seg)",
+      "notes": "best.onnx outputs bbox only; 8024.onnx excluded from default pipeline."
+    },
+    {
+      "name": "Local Narrative SLM (qwen2.5:3b via Ollama)",
+      "source": "Alibaba Qwen2.5 3B Chat (GGUF)",
+      "license": "Qwen Research License Agreement (Non-Commercial; verified via ollama show qwen2.5:3b --license)",
+      "notes": "Non-commercial research license; runs locally on 127.0.0.1:11434."
+    }
+  ]
+}

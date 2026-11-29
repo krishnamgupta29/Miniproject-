@@ -1,0 +1,2783 @@
+/* =========================================================================
+   DENTRACE v4 Landing Page & Documentation Stylesheet
+   Medical-device documentation layout: 12-col grid, 1200px max, 1px rules
+   ========================================================================= */
+
+.container-v4 {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 32px);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.mono-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.break-all {
+  word-break: break-all;
+}
+
+.text-link {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* -------------------------------------------------------------------------
+   Sticky Navigation Header + Scroll Progress Bar
+   ------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+  transition: background-color 0.18s ease;
+}
+
+.site-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 32px);
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  transition: height 0.18s ease;
+}
+
+.site-header.is-compact .site-header-inner {
+  height: 52px;
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.site-brand-mark {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.site-brand-sub {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.site-nav-desktop {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.site-nav-link {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.site-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.site-header-cta {
+  padding: 7px 14px;
+  min-height: 36px;
+  font-size: 13px;
+}
+
+.site-drawer-toggle {
+  display: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-ui);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.site-scroll-track {
+  width: 100%;
+  height: 2px;
+  background: transparent;
+  position: relative;
+}
+
+.site-scroll-fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.08s linear;
+}
+
+.site-nav-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px clamp(16px, 4vw, 32px) 20px;
+  background: var(--surface);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-drawer-link {
+  padding: 10px 4px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule-subtle);
+}
+
+/* -------------------------------------------------------------------------
+   Bands & Typography Rhythm
+   ------------------------------------------------------------------------- */
+.band {
+  padding: clamp(56px, 7vw, 88px) 0;
+  border-top: 1px solid var(--rule);
+  position: relative;
+}
+
+.band-bg {
+  background: var(--bg);
+}
+
+.band-surface {
+  background: var(--surface);
+}
+
+.band-tint {
+  background: var(--tint);
+}
+
+.section-head {
+  margin-bottom: 36px;
+  max-width: 78ch;
+}
+
+.section-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.section-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.section-head h2 {
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.section-lead {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 70ch;
+}
+
+.card-surface {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+
+.demo-label-pill {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--tint);
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--rule));
+  color: var(--primary);
+}
+
+/* -------------------------------------------------------------------------
+   00. Pinned Clinical Hero (~200vh -> Closes Jaw -> Orbits Top -> Sample OPG)
+   ------------------------------------------------------------------------- */
+.hero-pin-track {
+  position: relative;
+  height: 205vh;
+  background: var(--bg);
+}
+
+.hero-sticky-frame {
+  position: sticky;
+  top: 52px;
+  height: calc(100svh - 52px);
+  min-height: 540px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  background: transparent;
+}
+
+.hero-fallback-svg {
+  width: 100%;
+  height: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: block;
+}
+
+/* Projected Markers & Leaders (above 3D canvas z=2) */
+.hero-markers-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.hero-fdi-leader {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-fdi-leader.is-left {
+  flex-direction: row-reverse;
+  transform: translate(-100%, -50%);
+}
+
+.hero-leader-line {
+  width: 22px;
+  height: 1px;
+  background: var(--border-ui);
+}
+
+.hero-leader-text {
+  font-size: 10.5px;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--rule);
+}
+
+.hero-suspected-ring {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border: 1px dashed var(--signal);
+  border-radius: 50%;
+}
+
+.hero-ring-label {
+  position: absolute;
+  left: 38px;
+  top: 6px;
+  white-space: nowrap;
+  font-size: 10px;
+  color: var(--signal);
+  background: var(--surface);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--signal) 40%, var(--rule));
+}
+
+.hero-suspected-ring.is-unrolled .hero-ring-label {
+  left: 50%;
+  top: -20px;
+  transform: translateX(-50%);
+}
+
+.hero-scan-readout {
+  position: absolute;
+  right: clamp(16px, 4vw, 48px);
+  font-size: 10px;
+  color: var(--primary);
+  letter-spacing: 0.06em;
+  opacity: 0.8;
+}
+
+.hero-illustrative-caption {
+  position: absolute;
+  right: clamp(16px, 4vw, 48px);
+  bottom: 58px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+/* Wordmark & Hero Copy strictly centered and ABOVE 3D canvas (z=6) */
+.hero-foreground {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px clamp(16px, 4vw, 40px) 64px;
+  pointer-events: none;
+}
+
+.hero-wordmark-band {
+  text-align: center;
+  max-width: 960px;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-wordmark-stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+.hero-wordmark {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(64px, 9.4vw, 146px);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.hero-caries-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-wm-row {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  z-index: 2;
+}
+
+.hero-wm-char {
+  position: relative;
+  display: inline-block;
+}
+
+.hero-wm-clip {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.08em 0.02em 0.14em;
+  margin: -0.08em -0.02em -0.14em;
+}
+
+.hero-wm-glyph {
+  display: inline-block;
+  will-change: transform, opacity;
+  transition: color 0.3s ease;
+}
+
+.hero-wm-glyph.is-caries-eroding {
+  filter: url(#dentrace-caries-erode);
+}
+
+.hero-wm-char.has-caries-sites .hero-wm-glyph {
+  -webkit-mask-image:
+    radial-gradient(circle at var(--c0-x, 50%) var(--c0-y, 50%), rgba(0, 0, 0, var(--hole-0, 1)) 0%, rgba(0, 0, 0, var(--hole-0, 1)) var(--pit-0, 0%), #000 calc(var(--pit-0, 0%) + 3%)),
+    radial-gradient(circle at var(--c1-x, 50%) var(--c1-y, 50%), rgba(0, 0, 0, var(--hole-1, 1)) 0%, rgba(0, 0, 0, var(--hole-1, 1)) var(--pit-1, 0%), #000 calc(var(--pit-1, 0%) + 3%));
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle at var(--c0-x, 50%) var(--c0-y, 50%), rgba(0, 0, 0, var(--hole-0, 1)) 0%, rgba(0, 0, 0, var(--hole-0, 1)) var(--pit-0, 0%), #000 calc(var(--pit-0, 0%) + 3%)),
+    radial-gradient(circle at var(--c1-x, 50%) var(--c1-y, 50%), rgba(0, 0, 0, var(--hole-1, 1)) 0%, rgba(0, 0, 0, var(--hole-1, 1)) var(--pit-1, 0%), #000 calc(var(--pit-1, 0%) + 3%));
+  mask-composite: intersect;
+}
+
+.hero-caries-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 4;
+}
+
+.hero-caries-scanbeam {
+  position: absolute;
+  top: -8%;
+  bottom: -6%;
+  left: 0;
+  width: 16%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(12, 92, 99, 0.08) 32%,
+    rgba(12, 92, 99, 0.34) 50%,
+    rgba(12, 92, 99, 0.08) 68%,
+    transparent 100%
+  );
+  border-right: 2px solid rgba(12, 92, 99, 0.72);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.hero-mono-sub {
+  display: inline-block;
+  font-size: clamp(11px, 1.1vw, 13px);
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  padding: 3px 10px;
+  border-radius: 4px;
+  margin-bottom: 18px;
+}
+
+.hero-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-bottom-strip {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  pointer-events: auto;
+  padding: 6px 14px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+
+.strip-notice {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Real Sample OPG Cross-fade Stage inside Pinned Hero */
+.hero-opg-reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 76px clamp(16px, 4vw, 48px) 32px;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+}
+
+.hero-opg-card {
+  width: 100%;
+  max-width: 1080px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.hero-opg-viewer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2955 / 1316;
+  background: var(--viewer);
+  overflow: hidden;
+}
+
+.hero-opg-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-opg-pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.opg-pin-chip {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(10, 17, 20, 0.88);
+  color: #E6EFEE;
+  border: 1px solid;
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.opg-pin-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.hero-opg-figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  font-size: 13px;
+  color: var(--ink);
+  border-top: 1px solid var(--rule);
+}
+
+.hero-opg-figcaption .mono {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* -------------------------------------------------------------------------
+   01. Intended Use
+   ------------------------------------------------------------------------- */
+.intended-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.intended-col {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 24px;
+}
+
+.intended-col h3 {
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+
+.intended-col ul {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* -------------------------------------------------------------------------
+   02. What It Detects (Anatomy Plate + Crop)
+   ------------------------------------------------------------------------- */
+.atlas-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.atlas-plate-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 18px 20px;
+}
+
+.atlas-plate-header,
+.atlas-plate-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.atlas-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 10px 0;
+}
+
+.atlas-detail-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.atlas-selector-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.atlas-tab-btn {
+  text-align: left;
+  justify-content: flex-start;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-ui);
+  border-radius: 6px;
+  color: var(--ink);
+}
+
+.atlas-tab-btn.is-active {
+  background: var(--tint);
+  border-color: var(--primary);
+}
+
+.atlas-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.atlas-tab-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.atlas-tab-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.atlas-tab-meta {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.atlas-crop-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.atlas-crop-viewer {
+  background: var(--viewer);
+  color: var(--viewer-ink);
+  position: relative;
+}
+
+.atlas-crop-img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  display: block;
+}
+
+.atlas-crop-empty {
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 20px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--viewer-muted);
+}
+
+.atlas-crop-empty .mono {
+  color: var(--viewer-ink);
+  font-weight: 600;
+}
+
+.atlas-crop-caption {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  font-size: 11px;
+  background: var(--viewer-panel);
+  border-top: 1px solid var(--viewer-rule);
+  color: var(--viewer-muted);
+}
+
+.atlas-crop-body {
+  padding: 14px 16px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.atlas-stat-row {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.disclosure-box {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+
+.disclosure-summary {
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.disclosure-body {
+  padding: 0 16px 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.disclosure-body ul {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* -------------------------------------------------------------------------
+   03. Workflow
+   ------------------------------------------------------------------------- */
+.workflow-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.workflow-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.workflow-step-btn {
+  text-align: left;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: 16px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  color: var(--ink);
+}
+
+.workflow-step-btn.is-active {
+  background: var(--tint);
+  border-color: var(--primary);
+}
+
+.workflow-step-num {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.workflow-step-body h3 {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.workflow-step-body p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.workflow-viewer-sticky {
+  position: sticky;
+  top: 76px;
+}
+
+.workflow-screen-frame {
+  background: var(--viewer);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.workflow-screen-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.workflow-screen-caption {
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* -------------------------------------------------------------------------
+   04. Clinician Control Workbench
+   ------------------------------------------------------------------------- */
+.audit-workbench-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.audit-table-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.audit-card-bar {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface-2);
+  font-size: 12px;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  min-height: 32px;
+  font-size: 12.5px;
+}
+
+.table-scroll-wrap {
+  overflow-x: auto;
+}
+
+.clinical-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+.clinical-table th {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.clinical-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--rule-subtle);
+  vertical-align: top;
+}
+
+.clinical-table tr.row-dismissed td:nth-child(2),
+.clinical-table tr.row-dismissed td:nth-child(4) {
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+
+.clinical-table tr.row-confirmed {
+  background: color-mix(in srgb, var(--primary) 4%, var(--surface));
+}
+
+.finding-label-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.marker-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.fdi-inline-select {
+  width: auto;
+  min-width: 74px;
+  padding: 4px 8px;
+  height: 30px;
+  font-size: 12.5px;
+}
+
+.cell-strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cell-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.row-actions-group {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.triage-btn {
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border-ui);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.triage-btn.is-confirmed {
+  background: var(--primary);
+  color: var(--primary-contrast);
+  border-color: var(--primary);
+}
+
+.triage-btn.is-dismissed {
+  background: var(--surface-2);
+  color: var(--signal);
+  border-color: var(--signal);
+}
+
+.audit-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.signoff-card,
+.audit-log-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 18px;
+}
+
+.signoff-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.signoff-status {
+  font-size: 11px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.signoff-copy {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.attest-checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-bottom: 14px;
+  cursor: pointer;
+}
+
+.attest-checkbox-row input {
+  margin-top: 3px;
+  accent-color: var(--primary);
+}
+
+.audit-log-head {
+  margin-bottom: 10px;
+}
+
+.audit-log-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.audit-log-item {
+  padding: 9px 10px;
+  border-radius: 4px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  font-size: 11.5px;
+}
+
+.audit-log-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink);
+}
+
+.audit-log-meta,
+.audit-log-payload {
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* -------------------------------------------------------------------------
+   05. Claim Pack Document Viewer
+   ------------------------------------------------------------------------- */
+.claim-viewer-grid {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.claim-thumbs-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.claim-thumb-btn {
+  justify-content: flex-start;
+  text-align: left;
+  gap: 10px;
+  padding: 8px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  color: var(--ink);
+}
+
+.claim-thumb-btn.is-active {
+  background: var(--tint);
+  border-color: var(--primary);
+}
+
+.claim-thumb-img {
+  width: 44px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 3px;
+  border: 1px solid var(--rule);
+  flex-shrink: 0;
+}
+
+.claim-thumb-meta {
+  display: flex;
+  flex-direction: column;
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+.claim-thumb-meta .mono {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.claim-stage-col {
+  perspective: 1200px;
+}
+
+.claim-paper-stage {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 14px;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.claim-paper-stage.is-turning {
+  transform: rotateY(-5deg) scale(0.99);
+  opacity: 0.85;
+}
+
+.claim-paper-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+}
+
+.claim-paper-foot {
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.claim-notes-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.claim-notes-card {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 18px;
+}
+
+.claim-notes-card h3 {
+  font-size: 19px;
+  margin: 6px 0 10px;
+}
+
+.claim-notes-card p {
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.claim-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.spec-item {
+  font-size: 11px;
+  padding: 3px 8px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  color: var(--ink);
+}
+
+/* -------------------------------------------------------------------------
+   06. Safety Gates
+   ------------------------------------------------------------------------- */
+.safety-flow-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.safety-flow-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.safety-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.safety-stats-panel,
+.safety-trace-panel {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 20px;
+}
+
+.safety-dl {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.safety-dl-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule-subtle);
+  font-size: 14px;
+}
+
+.safety-dl-row dt {
+  color: var(--muted);
+}
+
+.safety-dl-row dd {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.rule-caveat {
+  margin-top: 12px;
+  font-size: 11.5px;
+  color: var(--signal);
+  line-height: 1.5;
+}
+
+.safety-trace-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.trace-tab-btn {
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--border-ui);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.trace-tab-btn.is-active {
+  background: var(--tint);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.trace-pre {
+  background: var(--viewer);
+  color: var(--viewer-ink);
+  padding: 14px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+/* -------------------------------------------------------------------------
+   07. Validation & Charts
+   ------------------------------------------------------------------------- */
+.validation-table .metric-cell {
+  font-weight: 600;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.caveat-cell {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.table-footnote {
+  padding: 12px 14px;
+  font-size: 11.5px;
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+  background: var(--surface-2);
+}
+
+.charts-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.chart-card {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 18px 20px;
+}
+
+.chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.chart-head h3 {
+  font-size: 16px;
+}
+
+.clinical-chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.limitations-card {
+  margin-top: 24px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--signal);
+  border-radius: 6px;
+  padding: 20px 24px;
+}
+
+.limitations-list {
+  margin-top: 12px;
+  padding-left: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 28px;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+/* -------------------------------------------------------------------------
+   08. Model Cards
+   ------------------------------------------------------------------------- */
+.models-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.model-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.model-card-summary {
+  list-style: none;
+  padding: 18px;
+  cursor: pointer;
+}
+
+.model-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.model-role {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.model-name {
+  font-size: 14px;
+  margin-bottom: 8px;
+  word-break: break-word;
+}
+
+.model-metric {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.model-expand-hint {
+  font-size: 11px;
+  color: var(--primary);
+}
+
+.model-card-body {
+  padding: 14px 18px 18px;
+  border-top: 1px solid var(--rule);
+  background: var(--surface-2);
+}
+
+.model-dl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.model-dl dt {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.model-dl dd {
+  color: var(--muted);
+}
+
+/* -------------------------------------------------------------------------
+   09. Privacy & Security
+   ------------------------------------------------------------------------- */
+.privacy-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.privacy-diagram-card,
+.privacy-log-card {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.privacy-boundary-head,
+.privacy-log-head {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface-2);
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.privacy-canvas-wrap {
+  position: relative;
+  height: 250px;
+  background: transparent;
+}
+
+.slot-fallback-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.privacy-diagram-controls {
+  padding: 12px 14px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.privacy-probe-msg {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.compact-table th,
+.compact-table td {
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+/* -------------------------------------------------------------------------
+   10. Regulatory, 11. FAQ, 12. Closing CTA
+   ------------------------------------------------------------------------- */
+.reg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.reg-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 22px 24px;
+}
+
+.reg-card h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.reg-card p {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--rule);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--rule);
+}
+
+.faq-question {
+  padding: 16px 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.faq-answer {
+  padding: 0 4px 16px;
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 74ch;
+}
+
+.closing-cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.closing-copy h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  margin-bottom: 8px;
+}
+
+.closing-copy p {
+  color: var(--ink);
+  max-width: 60ch;
+}
+
+.closing-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* -------------------------------------------------------------------------
+   D) 4-Column Institutional Footer
+   ------------------------------------------------------------------------- */
+.site-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--rule);
+  padding-bottom: 32px;
+}
+
+.site-footer-notice-bar {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--rule);
+  padding: 12px 0;
+}
+
+.footer-notice-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.footer-notice-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--signal);
+  color: var(--signal);
+}
+
+.site-footer-grid {
+  padding-top: 40px;
+  padding-bottom: 32px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.footer-col-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.footer-links a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-footer-bottom {
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.footer-build-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* -------------------------------------------------------------------------
+   Documentation / Legal Pages Layout (Shared DocPageLayout)
+   ------------------------------------------------------------------------- */
+.doc-page-main {
+  padding: clamp(32px, 5vw, 56px) 0 72px;
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.doc-toc {
+  position: sticky;
+  top: 76px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.doc-toc-list {
+  list-style: none;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13.5px;
+}
+
+.doc-toc-list a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.doc-toc-list a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.doc-article {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.doc-article-header p,
+.doc-section > p,
+.doc-section > ul {
+  max-width: 72ch;
+}
+
+.clinical-table td,
+.clinical-table th {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.compact-table td:last-child,
+.validation-table .mono {
+  overflow-wrap: anywhere;
+}
+
+.doc-article-header {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 24px;
+}
+
+.doc-article-header h1 {
+  font-size: clamp(28px, 3.6vw, 40px);
+  line-height: 1.12;
+  margin: 8px 0 10px;
+}
+
+.doc-legal-notice {
+  background: var(--tint);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--signal);
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+
+.doc-section {
+  margin-bottom: 28px;
+}
+
+.doc-section h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.doc-section p,
+.doc-section li {
+  font-size: 15.5px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.doc-section ul {
+  padding-left: 20px;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* =========================================================================
+   v5 Hero 260vh Unroll, Statement, Intended Use Matrix, Pinned Workflow,
+   Clinician Flow, Fanned Claim Pack & Visual Validation
+   ========================================================================= */
+.hero-pin-track-v5 {
+  position: relative;
+  height: 260vh;
+  background: var(--bg);
+}
+
+.hero-wordmark .split-char-mask,
+.hero-wordmark > div {
+  padding-top: 0.06em;
+  padding-bottom: 0.06em;
+}
+
+.hero-unroll-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.unroll-row-baseline {
+  position: absolute;
+  height: 1px;
+  border-top: 1px solid var(--border-ui);
+}
+
+.unroll-row-baseline.is-lower .row-rail-label {
+  top: 7px;
+}
+
+.row-rail-label {
+  position: absolute;
+  left: 0;
+  top: -18px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.unroll-fdi-tick {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.unroll-fdi-tick.is-lower {
+  flex-direction: column-reverse;
+}
+
+.unroll-tick-stem {
+  width: 1px;
+  height: 7px;
+  background: var(--border-ui);
+}
+
+.unroll-tick-num {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  padding: 0 3px;
+  border-radius: 2px;
+}
+
+.unroll-center-caption {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  padding: 6px 18px;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+}
+
+.unroll-center-caption p {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2vw, 24px);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* 01. Statement */
+.statement-wrap {
+  max-width: 960px;
+  padding: 28px 0;
+}
+
+.statement-serif {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.6vw, 44px);
+  line-height: 1.42;
+  color: var(--ink);
+  font-weight: 400;
+  margin-top: 12px;
+  isolation: isolate;
+}
+
+.stmt-caret {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2.5px;
+  height: 0.8em;
+  background: var(--primary);
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 3;
+  animation: stmtCaretBlink 0.72s steps(2, start) infinite;
+}
+
+@keyframes stmtCaretBlink {
+  0%, 48% { filter: opacity(1); }
+  52%, 100% { filter: opacity(0.18); }
+}
+
+.stmt-word {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.stmt-char-clip {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.08em 0.01em 0.16em;
+  margin: -0.08em -0.01em -0.16em;
+}
+
+.stmt-char {
+  display: inline-block;
+  will-change: transform, opacity;
+  transform-origin: 50% 85%;
+}
+
+.stmt-highlight {
+  position: relative;
+  display: inline;
+  padding: 0;
+}
+
+.stmt-hl-bg {
+  position: absolute;
+  inset: 10% -4px 6% -4px;
+  background: var(--tint);
+  border-radius: 4px;
+  z-index: -1;
+  transform-origin: left center;
+}
+
+.stmt-decide-wrap {
+  position: relative;
+  display: inline-block;
+  padding: 0 4px;
+}
+
+.stmt-decide-text {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.stmt-circle-svg {
+  position: absolute;
+  left: -18px;
+  right: -18px;
+  top: -11px;
+  bottom: -11px;
+  width: calc(100% + 36px);
+  height: calc(100% + 22px);
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* 02. Intended Use 3D + Capability Matrix */
+.intended-visual-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.intended-3d-panel {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.intended-selectors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.intended-sel-btn {
+  justify-content: flex-start;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-ui);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.intended-sel-btn.is-active {
+  background: var(--tint);
+  border-color: var(--primary);
+  color: var(--ink);
+}
+
+.intended-3d-viewport {
+  height: 290px;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  overflow: hidden;
+  position: relative;
+}
+
+.intended-3d-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink);
+  padding-top: 6px;
+  border-top: 1px solid var(--rule-subtle);
+}
+
+.intended-matrix-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.capability-matrix-table th:first-child,
+.capability-matrix-table td:first-child {
+  min-width: 152px;
+}
+
+.capability-matrix-table th.matrix-col-head,
+.capability-matrix-table td.matrix-cell-td {
+  text-align: center;
+  width: 112px;
+}
+
+.matrix-cell-btn {
+  width: 100%;
+  padding: 4px;
+  border-radius: 4px;
+  background: transparent;
+}
+
+.matrix-cell-btn:hover,
+.matrix-cell-btn:focus-visible {
+  background: var(--tint);
+}
+
+.matrix-inspector {
+  padding: 10px 14px;
+  background: var(--surface-2);
+  border-top: 1px solid var(--rule);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.matrix-source {
+  color: var(--muted);
+}
+
+.matrix-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.out-of-scope-line {
+  font-size: 12px;
+  color: var(--signal);
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--signal);
+  border-radius: 4px;
+}
+
+/* 04. Pinned Workflow One-Step-Per-Scroll */
+.workflow-pin-band {
+  min-height: calc(100vh - 62px);
+  padding-top: 28px;
+  padding-bottom: 28px;
+  display: flex;
+  align-items: center;
+}
+
+.workflow-v5-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.workflow-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-left: 1px solid var(--rule);
+  padding-left: 14px;
+}
+
+.workflow-rail-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+}
+
+.workflow-rail-item.is-collapsed {
+  opacity: 0.78;
+}
+
+.workflow-rail-item.is-collapsed:hover {
+  opacity: 0.88;
+}
+
+.workflow-rail-item.is-active {
+  background: var(--tint);
+  border-color: var(--primary);
+  opacity: 1;
+}
+
+.workflow-rail-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.workflow-rail-num {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.workflow-rail-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.workflow-rail-expand {
+  margin-top: 8px;
+  padding-left: 28px;
+}
+
+.workflow-rail-expand p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.workflow-rail-timing {
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--primary);
+}
+
+.workflow-frame-shell {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.workflow-frame-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 14px;
+  background: var(--surface-2);
+  font-size: 11.5px;
+  color: var(--ink);
+}
+
+.typing-step-slug {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.workflow-frame-progress-track {
+  width: 100%;
+  height: 2px;
+  background: var(--rule);
+}
+
+.workflow-frame-progress-fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.25s ease;
+}
+
+.workflow-frame-stage {
+  position: relative;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.workflow-frame-img {
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 295px);
+  object-fit: contain;
+  display: block;
+}
+
+.workflow-frame-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 9px 14px;
+  background: var(--surface-2);
+  border-top: 1px solid var(--rule);
+  font-size: 11px;
+  color: var(--ink);
+}
+
+.workflow-footer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.workflow-hotspots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.workflow-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hotspot-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 2px solid var(--primary-contrast);
+}
+
+.hotspot-leader {
+  width: 22px;
+  height: 1px;
+  background: var(--primary);
+}
+
+.hotspot-tag {
+  font-size: 10.5px;
+  background: rgba(10, 17, 20, 0.90);
+  color: #E6EFEE;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--primary);
+  white-space: nowrap;
+}
+
+/* 05. Clinician in Control */
+.clinician-loop-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.clinician-exact-prose {
+  font-size: 16.5px;
+  line-height: 1.68;
+  color: var(--ink);
+}
+
+.clinician-refs {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.clinician-diagram-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.clinician-flow-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.clinician-diagram-caption {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* 06. Fanned Claim Pack Cards */
+.claim-fan-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.claim-deck-stage {
+  position: relative;
+  height: 440px;
+  perspective: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.claim-fan-card {
+  position: absolute;
+  width: 245px;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-ui);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(10, 20, 24, 0.14);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.claim-fan-card.is-active {
+  border-color: var(--primary);
+  box-shadow: 0 12px 28px rgba(12, 92, 99, 0.24);
+}
+
+.claim-fan-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 3px;
+}
+
+.claim-fan-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+}
+
+.claim-mobile-strip {
+  display: none;
+}
+
+.claim-inspector-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.claim-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.claim-page-chip {
+  padding: 6px 12px;
+  border-radius: 5px;
+  border: 1px solid var(--border-ui);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.claim-page-chip.is-active {
+  background: var(--primary);
+  color: var(--primary-contrast);
+  border-color: var(--primary);
+}
+
+/* 07. Validation Charts */
+.validation-hero-mosaic {
+  padding: 20px 24px;
+}
+
+.mosaic-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.mosaic-headline {
+  font-size: clamp(20px, 2.3vw, 26px);
+  margin-top: 4px;
+}
+
+.mosaic-key {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.mosaic-key-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mosaic-dot-solid {
+  width: 10px;
+  height: 10px;
+  background: var(--primary);
+  display: inline-block;
+}
+
+.mosaic-dot-outline {
+  width: 10px;
+  height: 10px;
+  border: 1.8px solid var(--signal);
+  display: inline-block;
+}
+
+.mosaic-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.mosaic-caption {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.how-to-read {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin-top: 8px;
+}
+
+.how-to-read strong {
+  color: var(--ink);
+}
+
+.heat-scale {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.heat-ramp {
+  width: 72px;
+  height: 8px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--primary) 16%, var(--surface)), var(--primary));
+  border: 1px solid var(--rule);
+}
+
+.validation-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.fp32-compare-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.compare-bar-row {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr) 56px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.compare-track {
+  height: 12px;
+  background: var(--surface-2);
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+}
+
+.compare-fill {
+  height: 100%;
+  transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.compare-fp32 {
+  background: var(--border-ui);
+}
+
+.compare-int8 {
+  background: var(--primary);
+}
+
+.range-bar-wrap {
+  margin-top: 14px;
+}
+
+.range-bar-track {
+  position: relative;
+  height: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+}
+
+.range-ci-band {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  background: color-mix(in srgb, var(--primary) 32%, transparent);
+  border-left: 2px solid var(--primary);
+  border-right: 2px solid var(--primary);
+}
+
+.range-point-dot {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
+  transform: translate(-50%, -50%);
+}
+
+.range-axis {
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.range-ci-summary {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--primary);
+  text-align: center;
+}
+
+.time-stacked-bar {
+  margin-top: 14px;
+  height: 28px;
+  display: flex;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--border-ui);
+  background: var(--surface-2);
+}
+
+.tseg {
+  height: 100%;
+  transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tseg-upload {
+  background: var(--border-ui);
+}
+
+.tseg-analysis {
+  background: var(--primary);
+}
+
+.tseg-narrative {
+  background: var(--signal);
+}
+
+.tseg-pdf {
+  background: var(--muted);
+}
+
+.time-breakdown-legend {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 11.5px;
+  color: var(--ink);
+}
+
+.leg-box {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.leg-upload { background: var(--border-ui); }
+.leg-analysis { background: var(--primary); }
+.leg-narrative { background: var(--signal); }
+.leg-pdf { background: var(--muted); }
+
+.time-sliver-callout {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: var(--tint);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sliver-pip {
+  width: 4px;
+  height: 16px;
+  background: var(--primary);
+  flex-shrink: 0;
+}
+
+/* -------------------------------------------------------------------------
+   Responsive < 900px: Unpin hero/workflow, collapse nav, stack columns cleanly
+   ------------------------------------------------------------------------- */
+@media (max-width: 1040px) {
+  .models-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 899px) {
+  .site-nav-desktop,
+  .site-header-cta {
+    display: none;
+  }
+  .site-drawer-toggle {
+    display: inline-flex;
+  }
+  .site-brand-sub {
+    display: none;
+  }
+  .hero-pin-track,
+  .hero-pin-track-v5 {
+    height: auto;
+  }
+  .hero-sticky-frame {
+    position: relative;
+    top: 0;
+    height: auto;
+    min-height: 640px;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0;
+  }
+  .hero-markers-layer,
+  .hero-unroll-layer {
+    display: none;
+  }
+  .hero-foreground {
+    position: relative;
+    flex: 1;
+    min-height: 640px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 20px 16px 56px;
+  }
+  .hero-bottom-strip {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    transform: none;
+    margin-top: 0;
+    white-space: normal;
+  }
+  .workflow-pin-band {
+    min-height: 0;
+    display: block;
+  }
+  .intended-visual-grid,
+  .workflow-v5-grid,
+  .clinician-loop-grid,
+  .claim-fan-layout,
+  .intended-grid,
+  .atlas-layout,
+  .workflow-grid,
+  .charts-grid,
+  .limitations-list,
+  .privacy-grid,
+  .reg-grid,
+  .site-footer-grid,
+  .doc-grid {
+    grid-template-columns: 1fr;
+  }
+  .claim-deck-stage {
+    display: none;
+  }
+  .claim-mobile-strip {
+    display: block;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 8px;
+  }
+  .claim-mobile-img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .workflow-viewer-sticky,
+  .doc-toc {
+    position: static;
+  }
+  .compare-bar-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 639px) {
+  .capability-matrix-table th:first-child,
+  .capability-matrix-table td:first-child {
+    min-width: 136px;
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+  .capability-matrix-table th.matrix-col-head,
+  .capability-matrix-table td.matrix-cell-td {
+    width: auto;
+    min-width: 68px;
+    padding: 9px 6px;
+    font-size: 9.5px;
+    letter-spacing: 0.02em;
+  }
+}
