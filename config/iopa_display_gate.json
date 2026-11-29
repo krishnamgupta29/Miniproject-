@@ -1,0 +1,60 @@
+{
+  "_comment": "Runtime IOPA attribute display gate using END-TO-END (rct_pearl_yolov8n_seg_640_fp32.onnx -> crops -> ResNet18 FP32) test results with clustered (image-level) 95% CIs.",
+  "source": "docs/RESULTS_IOPA.md",
+  "gate_rule": "f1 - (2 * prevalence / (1 + prevalence)) >= 0.10 AND pr_auc_ci_low_clustered > prevalence",
+  "attributes": {
+    "obturation_length_inadequate": {
+      "eval_mode": "end_to_end_nseg_fp32",
+      "n_samples": 315,
+      "n_images": 196,
+      "f1": 0.7596,
+      "prevalence": 0.4444,
+      "all_positive_baseline_f1": 0.6154,
+      "f1_lift": 0.1442,
+      "pr_auc": 0.7268,
+      "pr_auc_ci_low_clustered": 0.6484,
+      "threshold": 0.2,
+      "validation_status": "advisory (E2E n-seg F1=0.760, lift=+0.144)"
+    },
+    "lateral_adaptation_incorrect": {
+      "eval_mode": "end_to_end_nseg_fp32",
+      "n_samples": 315,
+      "n_images": 196,
+      "f1": 0.4545,
+      "prevalence": 0.2222,
+      "all_positive_baseline_f1": 0.3636,
+      "f1_lift": 0.0909,
+      "pr_auc": 0.331,
+      "pr_auc_ci_low_clustered": 0.2513,
+      "threshold": 0.275,
+      "validation_status": "not validated, not shown"
+    },
+    "voids_present": {
+      "eval_mode": "end_to_end_nseg_fp32",
+      "n_samples": 315,
+      "n_images": 196,
+      "f1": 0.5477,
+      "prevalence": 0.2698,
+      "all_positive_baseline_f1": 0.425,
+      "f1_lift": 0.1227,
+      "pr_auc": 0.5283,
+      "pr_auc_ci_low_clustered": 0.4138,
+      "threshold": 0.275,
+      "borderline_note": "borderline: gate result depends on the segmentation model",
+      "validation_status": "advisory (borderline: gate result depends on the segmentation model; E2E n-seg F1=0.548, lift=+0.123)"
+    },
+    "coronal_restoration_inadequate": {
+      "eval_mode": "end_to_end_nseg_fp32",
+      "n_samples": 238,
+      "n_images": 195,
+      "f1": 0.7516,
+      "prevalence": 0.6008,
+      "all_positive_baseline_f1": 0.7507,
+      "f1_lift": 0.0009,
+      "pr_auc": 0.779,
+      "pr_auc_ci_low_clustered": 0.7044,
+      "threshold": 0.325,
+      "validation_status": "not validated, not shown"
+    }
+  }
+}

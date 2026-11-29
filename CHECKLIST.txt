@@ -1,0 +1,8 @@
+KRISHNAM PRE-PUSH CHECKLIST
+===========================
+[ ] 1. Confirmed Keshav has already pushed 1st (`git pull --rebase` shows Keshav's commits).
+[ ] 2. `git config user.email` uses your GitHub noreply address.
+[ ] 3. No `WHAT_THIS_DOES.md`, `COMMIT_STEPS.md`, or `CHECKLIST.txt` appears in `git status`.
+[ ] 4. `git status` shows ONLY `backend/ml/`, `ml/`, `config/{model_manifest,class_mapping,iopa_display_gate}.json`, `docs/{RESULTS*,MODELS,DATASETS*,IOPA*,*splits*,dataset_inventory,LEVEL_3_ONNX_PARITY}`, `scripts/{package_release.ps1,verify_fresh_clone_with_zip.py}`, `requirements-train.txt`, and deleted legacy ML files.
+[ ] 5. ZERO `*.onnx`, `*.pt`, `datasets/`, or `C:\private_quarantine` files are staged or committed!
+[ ] 6. Wait for Hariom (3rd) to push, then verify full `pytest tests/ -q` and OPG + IOPA end-to-end flow.
