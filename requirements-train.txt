@@ -1,0 +1,21 @@
+# DENTRACE Training, Evaluation & Quantization Requirements (Offline Research Only)
+# Install on top of runtime dependencies:
+#     pip install -r requirements-train.txt
+
+-r requirements.txt
+
+# PyTorch & Ultralytics Training / Export (YOLOv8-seg / YOLOv8-pose / ResNet18)
+torch==2.5.1
+torchvision==0.20.1
+ultralytics==8.4.182
+
+# ONNX Export & Static Quantization
+onnx==1.23.2
+onnxslim==0.1.98
+
+# Dataset Auditing, Bootstrap CIs & Metric Computation (ml/ & ml/iopa/)
+pandas==2.3.3
+scipy==1.17.1
+scikit-learn==1.9.1
+PyYAML==6.0.3
+py-cpuinfo==9.0.0
