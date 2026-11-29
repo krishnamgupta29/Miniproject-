@@ -1,8 +1,0 @@
-KESHAV PRE-PUSH CHECKLIST
-=========================
-[ ] 1. Cloned fresh repo and pushed 1st (before Krishnam and Hariom).
-[ ] 2. `git config user.email` uses your GitHub noreply address.
-[ ] 3. No `WHAT_THIS_DOES.md`, `COMMIT_STEPS.md`, or `CHECKLIST.txt` appears in `git status`.
-[ ] 4. `git status` shows ONLY your backend, alembic, config settings/cdt, tests, scripts/launcher, SECURITY.md, requirements.txt, .env.example, and deleted legacy scripts.
-[ ] 5. ZERO `data/`, `.db`, `.onnx`, `.pt`, `.venv/`, or `.env` files are staged or committed.
-[ ] 6. Wait for Krishnam (2nd) and Hariom (3rd) to push, then verify full `pytest tests/ -q` & `launch_dentrace.bat` succeed end-to-end.
