@@ -1,0 +1,235 @@
+{
+  "_schema_version": "1.0.0",
+  "_comment": "DENTRACE Level 9 Official Model Manifest and Distribution Policy. Governs redistribution rights and integrity hashes.",
+  "models": [
+    {
+      "model_id": "liodon-panoramic-screener",
+      "model_name": "Liodon Panoramic Anomaly Screener",
+      "architecture": "YOLO11n (Ultralytics Nano)",
+      "version": "1.0.0",
+      "sha256": "4cee38b54203634d895ed30a8910f5d7c4cefe22b18f9116b5561d9dd6e83a71",
+      "license": "CC BY-NC 4.0 (Non-Commercial)",
+      "supported_classes": [
+        "caries",
+        "periapical_lesion",
+        "impacted_tooth"
+      ],
+      "local_file_location": "models/checkpoints/best.onnx",
+      "distribution_permitted": false,
+      "redistribution_rationale": "CC BY-NC 4.0 license permits academic research use and distribution for educational research with attribution, but commercial packaging is prohibited. Shipped in separate authorized Offline Model Pack.",
+      "required_installation_action": "Copy best.onnx into models/checkpoints/ or supply through the DENTRACE Model Pack."
+    },
+    {
+      "model_id": "liodon-panoramic-screener-int8",
+      "model_name": "Liodon Panoramic Anomaly Screener (INT8 Quantized)",
+      "architecture": "YOLO11n (Dynamic INT8 Quantized)",
+      "version": "1.0.0",
+      "sha256": "4d7c6b5464d9425c0d195443d81d73a4ad78a3c2a07e720fba7459e94ce5e393",
+      "license": "CC BY-NC 4.0 (Non-Commercial)",
+      "supported_classes": [
+        "caries",
+        "periapical_lesion",
+        "impacted_tooth"
+      ],
+      "local_file_location": "models/checkpoints/best_int8.onnx",
+      "distribution_permitted": false,
+      "redistribution_rationale": "Derived from liodon-ai under CC BY-NC 4.0. Stored in authorized Offline Model Pack.",
+      "required_installation_action": "Copy best_int8.onnx into models/checkpoints/ if lightweight edge deployment is needed."
+    },
+    {
+      "model_id": "dentex-fdi-yolov8s",
+      "model_name": "DENTEX 32-Class FDI Tooth Detector (Production Primary)",
+      "architecture": "YOLOv8s (32-Class Tooth Localization, imgsz 960)",
+      "version": "2.0.0",
+      "sha256": "6d3f87d15e8fb2e588c404b24936c90a88f52d45488cdcff423dc86152e04f6d",
+      "license": "CC BY-NC 4.0 (DENTEX Challenge Academic Terms)",
+      "supported_classes": [
+        "11", "12", "13", "14", "15", "16", "17", "18",
+        "21", "22", "23", "24", "25", "26", "27", "28",
+        "31", "32", "33", "34", "35", "36", "37", "38",
+        "41", "42", "43", "44", "45", "46", "47", "48"
+      ],
+      "local_file_location": "models/checkpoints/dentex_fdi_yolov8s_best.onnx",
+      "distribution_permitted": false,
+      "redistribution_rationale": "Trained on DENTEX quadrant_enumeration split with horizontal-flip FDI label swapping (70/15/15, seed 42). End-to-end exact FDI accuracy: 94.87%, recall: 99.56% at IoU 0.4.",
+      "required_installation_action": "Available at models/checkpoints/dentex_fdi_yolov8s_best.onnx."
+    },
+    {
+      "model_id": "dentex-fdi-yolov8n",
+      "model_name": "DENTEX 32-Class FDI Tooth Detector (Lightweight Alternative)",
+      "architecture": "YOLOv8n (32-Class Tooth Localization, imgsz 640)",
+      "version": "1.0.0",
+      "sha256": "4f39f92b4fd0efb7c7b6bad2478480a2320ec3a425a51877b46261e21f4d88d5",
+      "license": "CC BY-NC 4.0 (DENTEX Challenge Academic Terms)",
+      "supported_classes": [
+        "11", "12", "13", "14", "15", "16", "17", "18",
+        "21", "22", "23", "24", "25", "26", "27", "28",
+        "31", "32", "33", "34", "35", "36", "37", "38",
+        "41", "42", "43", "44", "45", "46", "47", "48"
+      ],
+      "local_file_location": "models/checkpoints/dentex_fdi_yolov8n_best.onnx",
+      "distribution_permitted": false,
+      "redistribution_rationale": "Trained on DENTEX quadrant_enumeration split (80/20, seed 42). End-to-end exact FDI accuracy: 60.23%, recall: 91.36% at IoU 0.4.",
+      "required_installation_action": "Available at models/checkpoints/dentex_fdi_yolov8n_best.onnx."
+    },
+    {
+      "model_id": "dentex-yolov8n-seg",
+      "model_name": "DENTEX 4-Class Abnormal-Tooth Instance Segmenter",
+      "architecture": "YOLOv8n-seg (Transfer Fine-Tuned)",
+      "version": "1.0.0",
+      "sha256": "32fb75fe29fc2d0d6ee21f79d7f93fc37fd4248e88080823e30691c7a094c435",
+      "license": "CC BY-NC 4.0 (DENTEX Challenge Academic Terms)",
+      "supported_classes": [
+        "impacted_tooth",
+        "caries",
+        "periapical_lesion",
+        "deep_caries"
+      ],
+      "local_file_location": "models/checkpoints/dentex_yolov8n_seg.onnx",
+      "distribution_permitted": false,
+      "redistribution_rationale": "Trained on DENTEX Challenge dataset under academic research license. Public redistribution prohibited without MICCAI challenge committee authorization.",
+      "required_installation_action": "Copy dentex_yolov8n_seg.onnx into models/checkpoints/ from local training artifacts or secure institutional repository."
+    },
+    {
+      "model_id": "dentex-yolov8n-seg-int8",
+      "model_name": "DENTEX 4-Class Abnormal-Tooth Segmenter (INT8 Quantized)",
+      "architecture": "YOLOv8n-seg (Dynamic INT8 Quantized)",
+      "version": "1.0.0",
+      "sha256": "27c63954cfb4aa47e2dcc2437663e6b29751379c04c53c853fe7c3ae32756f68",
+      "license": "CC BY-NC 4.0 (DENTEX Challenge Academic Terms)",
+      "supported_classes": [
+        "impacted_tooth",
+        "caries",
+        "periapical_lesion",
+        "deep_caries"
+      ],
+      "local_file_location": "models/checkpoints/dentex_yolov8n_seg_int8.onnx",
+      "distribution_permitted": false,
+      "redistribution_rationale": "Quantized weights derived from DENTEX training. Academic non-commercial license applies.",
+      "required_installation_action": "Copy dentex_yolov8n_seg_int8.onnx into models/checkpoints/."
+    },
+    {
+      "model_id": "dentex-yolov8n-seg-static-qdq-int8",
+      "model_name": "DENTEX 4-Class Abnormal-Tooth Segmenter (Static QDQ INT8)",
+      "architecture": "YOLOv8n-seg (Static QDQ INT8 with Excluded Seg Head)",
+      "version": "1.0.0",
+      "sha256": "b91e74c837d7773f87de7b258813b4f290b36d4d5938d3c670a91333f3f91675",
+      "license": "CC BY-NC 4.0 (DENTEX Challenge Academic Terms)",
+      "supported_classes": [
+        "impacted_tooth",
+        "caries",
+        "periapical_lesion",
+        "deep_caries"
+      ],
+      "local_file_location": "models/checkpoints/dentex_yolov8n_seg_static_qdq_int8.onnx",
+      "distribution_permitted": false,
+      "redistribution_rationale": "Static QDQ INT8 model calibrated on 200 DENTEX training images with 102 seg/proto nodes excluded. Mask mAP50=0.4253, CPU median latency=35.99ms.",
+      "required_installation_action": "Available at models/checkpoints/dentex_yolov8n_seg_static_qdq_int8.onnx."
+    },
+    {
+      "model_id": "nsitnov-8024-seg",
+      "model_name": "Nsitnov Dental Restorations & Lesions Segmenter",
+      "architecture": "YOLOv8-seg",
+      "version": "1.0.0",
+      "sha256": "36b2eca68e32116484ffae6f110f2e5dbf182e06cd4f4c05c98fb15dd3cdad8c",
+      "license": "Apache 2.0 (Permissive Open Source)",
+      "supported_classes": [
+        "Caries",
+        "Crown",
+        "Filling",
+        "Implant",
+        "Missing-tooth",
+        "Periapical-lesion",
+        "Root Piece",
+        "Root-Canal-Treatment"
+      ],
+      "local_file_location": "models/checkpoints/8024.onnx",
+      "distribution_permitted": true,
+      "redistribution_rationale": "Apache 2.0 license permits redistribution with copyright notice and disclaimer.",
+      "required_installation_action": "Bundled or supplied via models/checkpoints/8024.onnx."
+    },
+    {
+      "model_id": "boneloss-pan769-baseline",
+      "model_name": "BoneLoss-PAN769 Alveolar Crest Line Detector",
+      "architecture": "ResNet50 / U-Net Crestline Estimator",
+      "version": "1.0.0",
+      "sha256": null,
+      "license": "Academic Research Only",
+      "supported_classes": [
+        "alveolar_bone_loss",
+        "cej_line",
+        "crestal_bone_line"
+      ],
+      "local_file_location": "models/checkpoints/boneloss_pan769.onnx",
+      "distribution_permitted": false,
+      "redistribution_rationale": "BLOCKED: Lacks required anatomical reference landmarks in DENTEX. Prohibited from activation.",
+      "required_installation_action": "Do NOT install. Model is intentionally deactivated with UNSUPPORTED_MISSING_LANDMARKS blocker."
+    },
+    {
+      "model_id": "ollama-qwen25-3b",
+      "model_name": "Qwen 2.5 3B Instruct (Ollama)",
+      "architecture": "Decoder-only Transformer LLM (3.09B params)",
+      "version": "2.5",
+      "sha256": null,
+      "license": "Tongyi Qianwen Research & Commercial License",
+      "supported_classes": ["clinical_narrative_drafting"],
+      "local_file_location": "http://127.0.0.1:11434 (model tag: qwen2.5:3b)",
+      "distribution_permitted": true,
+      "redistribution_rationale": "Managed locally by Ollama runtime. Open weights free for academic decision-support.",
+      "required_installation_action": "Run 'ollama pull qwen2.5:3b' or supply through offline Ollama model cache."
+    },
+    {
+      "model_id": "iopa-denpar-pose-960",
+      "model_name": "DenPAR IOPA Periodontal Bone-Level Keypoint Pose Model (FP32)",
+      "architecture": "YOLOv8n-pose (5 keypoints: cej_left, cej_right, crest_left, crest_right, apex; imgsz 960)",
+      "version": "1.0.0",
+      "sha256": "b41ee3e1dd22d24457d7aa926bb8c20aef73a67fa873d0c8885de4fe62106428",
+      "size_bytes": 13003359,
+      "license": "Dataset: DenPAR CC BY 4.0; Training/Framework: Ultralytics AGPL-3.0",
+      "source_repository": "DenPAR Radiographs Dataset (CC BY 4.0) + Ultralytics YOLOv8n-pose",
+      "supported_classes": [
+        "alveolar_bone_loss"
+      ],
+      "local_file_location": "models/checkpoints/denpar_yolov8n_pose_960_fp32.onnx",
+      "distribution_permitted": false,
+      "redistribution_rationale": "DenPAR CC BY 4.0 dataset with Ultralytics AGPL-3.0 training code; shipped in separate optional IOPA archive.",
+      "required_installation_action": "Copy denpar_yolov8n_pose_960_fp32.onnx into models/checkpoints/ from the optional IOPA model pack."
+    },
+    {
+      "model_id": "iopa-rct-pearl-seg-n-640",
+      "model_name": "RCT-PEARL IOPA Root Canal Instance Segmenter (YOLOv8n-seg FP32)",
+      "architecture": "YOLOv8n-seg (2 classes: treated_tooth, root_filling; imgsz 640)",
+      "version": "1.0.0",
+      "sha256": "1d61639b4a62f7f217fa6ad0edeb8077474440bcdb3c58a04fae2b3cc26f0f77",
+      "size_bytes": 13796567,
+      "license": "Dataset: RCT-PEARL CC BY 4.0; Training/Framework: Ultralytics AGPL-3.0",
+      "source_repository": "RCT-PEARL Dataset (CC BY 4.0) + Ultralytics YOLOv8n-seg",
+      "supported_classes": [
+        "treated_tooth",
+        "root_filling"
+      ],
+      "local_file_location": "models/checkpoints/rct_pearl_yolov8n_seg_640_fp32.onnx",
+      "distribution_permitted": false,
+      "redistribution_rationale": "RCT-PEARL CC BY 4.0 dataset with Ultralytics AGPL-3.0 training code; selected on VAL mask mAP50 (0.9528 vs 0.9441 s-seg); shipped in separate optional IOPA archive.",
+      "required_installation_action": "Copy rct_pearl_yolov8n_seg_640_fp32.onnx into models/checkpoints/ from the optional IOPA model pack."
+    },
+    {
+      "model_id": "iopa-rct-filling-quality-resnet18",
+      "model_name": "RCT-PEARL Filling Quality Attribute Classifier (ResNet18 FP32)",
+      "architecture": "ResNet18 (3-head sigmoid; ImageNet1K_V1 pretrained, 224x224 anatomical context)",
+      "version": "1.0.0",
+      "sha256": "801101701f682e852567f2868b92b93b080645d1225fc47e7ac901675540e890",
+      "size_bytes": 44702699,
+      "license": "Dataset: RCT-PEARL CC BY 4.0; Backbone: torchvision ResNet18 IMAGENET1K_V1 (BSD-3-Clause)",
+      "source_repository": "RCT-PEARL Dataset (CC BY 4.0) + torchvision ResNet18",
+      "supported_classes": [
+        "obturation_length_inadequate",
+        "voids_present"
+      ],
+      "local_file_location": "models/checkpoints/rct_filling_quality_resnet18_fp32.onnx",
+      "distribution_permitted": false,
+      "redistribution_rationale": "Only obturation_length_inadequate (E2E n-seg F1=0.7596, lift=+0.1442) and voids_present (E2E n-seg F1=0.5477, lift=+0.1227) pass the end-to-end display gate. Lateral adaptation and coronal restoration are suppressed as not validated.",
+      "required_installation_action": "Copy rct_filling_quality_resnet18_fp32.onnx into models/checkpoints/ from the optional IOPA model pack."
+    }
+  ]
+}

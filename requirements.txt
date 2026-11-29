@@ -1,0 +1,35 @@
+# DENTRACE Runtime Requirements (Python 3.11.9 - Strict Local ONNX-Only Execution)
+# Zero cloud egress; lightweight inference runtime without heavy training toolchains.
+# For offline model training, quantization, and dataset evaluation scripts, install:
+#     pip install -r requirements-train.txt
+
+# Backend API & Server
+fastapi==0.146.0
+uvicorn[standard]==0.54.0
+pydantic==2.14.1
+pydantic-settings==2.16.0
+python-multipart==0.0.32
+python-dotenv==1.2.4
+
+# Local HTTP Client (Loopback Ollama daemon & test helpers)
+httpx==0.28.1
+
+# Database & Migrations (Local SQLite + Alembic)
+sqlalchemy==2.0.55
+alembic==1.13.3
+
+# ONNX Inference Engine & Image Processing
+numpy==2.4.6
+onnxruntime==1.31.0
+opencv-python==5.0.0.93
+pillow==13.0.0
+pydicom==2.4.5
+
+# Clinical PDF Claim Pack & Raster Rendering
+reportlab==5.0.1
+pypdfium2==5.15.2
+
+# Local System Utilities & Automated Testing
+psutil==7.2.2
+pytest==9.1.1
+pytest-asyncio==1.4.0
