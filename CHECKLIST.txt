@@ -1,9 +1,0 @@
-HARIOM PRE-PUSH CHECKLIST
-=========================
-[ ] 1. Confirmed Keshav (1st) and Krishnam (2nd) have already pushed (`git pull --rebase` shows both).
-[ ] 2. `git config user.email` uses your GitHub noreply address.
-[ ] 3. No `WHAT_THIS_DOES.md`, `COMMIT_STEPS.md`, or `CHECKLIST.txt` appears in `git status`.
-[ ] 4. `git status` shows ONLY `frontend/`, `scripts/ui/`, `scripts/{check_asset_allowlist,generate_results_json,generate_v4_metadata}.py`, `samples/`, `README.md`, `NOTICE.md`, `docs/{ARCHITECTURE,PAGE_CLAIMS,DEMO_SCRIPT}.md`, `launch_dentrace.bat`, `.gitignore`, `pytest.ini`, and removed legacy docs/frontend files.
-[ ] 5. `cd frontend && npm install && npm run build` passes with `Asset allowlist verified (36 image(s) checked, 0 violations)` and 0 TS errors.
-[ ] 6. ZERO `frontend/node_modules/`, `frontend/dist/`, `data/`, `.db`, `*.onnx`, or `*.pt` files are staged or committed!
-[ ] 7. After unpacking `C:\release\*.zip`, `pytest tests/ -q` and `launch_dentrace.bat` start cleanly on `http://127.0.0.1:8000`.
