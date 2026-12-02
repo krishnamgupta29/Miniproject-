@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/schemas/clinician.py
+#   Role: Pydantic schemas for dentist confirmation, finding review, and feedback payloads.
+#   Used by: routes/clinical.py.
+#   Uses: schemas/base.py.
+
 """Clinician confirmation and review audit event schemas."""
 
 from datetime import datetime

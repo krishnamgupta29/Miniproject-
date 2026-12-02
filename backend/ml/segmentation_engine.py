@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/ml/segmentation_engine.py
+#   Role: ONNX Runtime instance segmentation engine for Static QDQ INT8 / FP32 DENTEX OPG models.
+#   Used by: backend/services/study_service.py for 4-class OPG pathology masks.
+#   Uses: onnxruntime, preprocessor.py, postprocessor.py.
+
 """
 Instance Segmentation Inference Engine for Dental Panoramic Radiographs.
 

@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/schemas/evidence.py
+#   Role: Pydantic schemas for structured clinical evidence packets.
+#   Used by: clinical/evidence_engine.py.
+#   Uses: schemas/base.py.
+
 """Clinical evidence schemas for DENTRACE Level 4.
 
 Defines strongly typed, unmergeable models separating:

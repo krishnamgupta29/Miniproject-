@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/clinical/faithfulness.py
+#   Role: Bidirectional deterministic checker verifying Ollama SLM drafts contain all confirmed FDIs/pathologies and zero hallucinations.
+#   Used by: backend/clinical/narrative_generator.py (triggers safe deterministic fallback if check fails).
+#   Uses: backend/schemas/narrative.py.
+
 """Deterministic Claim-to-Evidence Traceability and Faithfulness Checker.
 
 Enforces:

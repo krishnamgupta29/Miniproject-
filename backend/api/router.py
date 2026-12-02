@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/api/router.py
+#   Role: Aggregates all versioned /api/v1 REST routers plus root /health probes.
+#   Used by: backend/main.py.
+#   Uses: routes/health.py, routes/studies.py, routes/models.py, routes/clinical.py, routes/insurance.py.
+
 """API Router configuration aggregating v1 versioned endpoints."""
 
 from fastapi import APIRouter

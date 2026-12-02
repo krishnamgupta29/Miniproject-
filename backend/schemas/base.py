@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/schemas/base.py
+#   Role: Base Pydantic schema config and mandatory regulatory disclaimer field.
+#   Used by: All backend/schemas/*.py.
+#   Uses: pydantic.
+
 """Base Pydantic schema enforcing immutable clinical regulatory disclaimers."""
 
 from pydantic import BaseModel, ConfigDict, Field

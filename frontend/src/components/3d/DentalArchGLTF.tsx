@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/components/3d/DentalArchGLTF.tsx
+//   Role: Loads BodyParts3D teeth.glb (28 meshes + 4 third-molar derivatives) and highlights FDI teeth.
+//   Used by: DentalArch3D.tsx, HeroSceneSlot.tsx.
+//   Uses: teethAssetCache.ts, public/models/teeth.glb.
+
 import React, { useEffect, useRef, useState, useCallback, memo } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';

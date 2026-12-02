@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/api/routes/health.py
+#   Role: Liveness (/api/v1/health) and readiness (/api/v1/ready, /readiness) endpoints.
+#   Used by: Frontend health check (DentraceStudioView.tsx), launcher readiness poll, and deployment health checks.
+#   Uses: backend/config.py.
+
 """Health and readiness diagnostic endpoints."""
 
 from datetime import datetime

@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/ml/dataset_utils.py
+#   Role: Shared class-name normalization and geometry helper utilities for inference outputs.
+#   Used by: backend/ml/postprocessor.py and ml/ evaluation scripts.
+#   Reads: config/class_mapping.json.
+
 """Dataset utilities for DENTEX ingestion, COCO parsing, polygon validation, and reproducible split generation."""
 
 from dataclasses import dataclass, field

@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/services/model_adapter.py
+#   Role: Registry & SHA-256 integrity verifier for all ONNX models defined in config/model_manifest.json.
+#   Used by: backend/api/routes/models.py and backend/services/study_service.py.
+#   Reads: config/model_manifest.json and models/checkpoints/*.onnx.
+
 """Extensible Pretrained Model Adapter and Registry Interface.
 
 Enforces:

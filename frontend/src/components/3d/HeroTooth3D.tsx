@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/components/3d/HeroTooth3D.tsx
+//   Role: Landing hero 3D dental arch with scan-plane reveal.
+//   Used by: HeroSceneSlot.tsx.
+//   Uses: DentalArchGLTF.tsx, ScissorWebGLCanvas.tsx.
+
 import React, { useEffect, useRef, useState, useCallback, memo } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';

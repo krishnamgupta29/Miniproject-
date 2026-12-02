@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/ml/fdi_solver.py
+#   Role: Anatomical arch ordering & duplicate-FDI conflict resolution solver for 32 permanent teeth.
+#   Used by: backend/ml/fdi_numbering.py.
+#   Uses: numpy.
+
 """
 Anatomical Dental Arch & Topological FDI Solver.
 

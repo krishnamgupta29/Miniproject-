@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/components/3d/ScissorContextCore.ts
+//   Role: Shared single-WebGL-context scissor renderer manager for landing 3D slots.
+//   Used by: ScissorWebGLCanvas.tsx.
+//   Uses: three.
+
 import React, { createContext, useCallback, useContext, useRef, useState } from 'react';
 import type * as THREE from 'three';
 

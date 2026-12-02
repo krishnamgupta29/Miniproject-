@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/schemas/provenance.py
+#   Role: Pydantic schemas for model run provenance and SHA-256 metadata.
+#   Used by: routes/models.py & routes/studies.py.
+#   Uses: schemas/base.py.
+
 """Model provenance and prediction source schemas."""
 
 from enum import Enum

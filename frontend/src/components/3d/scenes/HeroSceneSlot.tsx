@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/components/3d/scenes/HeroSceneSlot.tsx
+//   Role: Landing Hero 3D arch scene slot.
+//   Used by: HeroSectionExact.tsx.
+//   Uses: HeroTooth3D.tsx, StaticPosterFallback.tsx.
+
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { useTheme } from '../../../context/ThemeContext';

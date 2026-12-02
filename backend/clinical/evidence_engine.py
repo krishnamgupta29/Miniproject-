@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/clinical/evidence_engine.py
+#   Role: Builds structured clinical evidence packets from confirmed findings, teeth, and radiograph metadata.
+#   Used by: backend/clinical/narrative_generator.py and backend/reporting/pdf_generator.py.
+#   Uses: backend/schemas/evidence.py.
+
 """Deterministic Clinical Evidence Engine for DENTRACE Level 4.
 
 AUTHORITATIVE GOVERNANCE:

@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/schemas/narrative.py
+#   Role: Pydantic schemas for pre-authorization narrative drafts and faithfulness reports.
+#   Used by: routes/insurance.py & clinical/faithfulness.py.
+#   Uses: schemas/base.py.
+
 """Pre-authorization narrative and procedure selection schemas."""
 
 from typing import Optional

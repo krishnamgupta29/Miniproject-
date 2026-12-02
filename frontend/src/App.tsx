@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/App.tsx
+//   Role: Client-side React Router routes (/, /intake, /workstation, /studio, /privacy, /terms, /licences, /models, /security).
+//   Used by: main.tsx.
+//   Uses: views/*.tsx, ThemeContext, TransitionContext.
+
 import React, { Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';

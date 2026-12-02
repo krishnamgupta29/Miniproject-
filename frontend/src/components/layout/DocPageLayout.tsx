@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/components/layout/DocPageLayout.tsx
+//   Role: Shared layout wrapper for documentation/legal routes.
+//   Used by: views/DocPages.tsx.
+//   Uses: SiteHeader.tsx, SiteFooter.tsx.
+
 import React from 'react';
 import { SiteHeader } from './SiteHeader';
 import { SiteFooter } from './SiteFooter';

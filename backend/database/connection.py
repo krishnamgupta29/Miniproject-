@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/database/connection.py
+#   Role: SQLAlchemy engine & session factory for local SQLite (data/dentrace.db).
+#   Used by: FastAPI Depends(get_db) in all API routes and backend/database/migrations.py.
+#   Uses: backend/config.py (SQLITE_DB_PATH).
+
 """Thread-safe SQLite database connection manager for DENTRACE.
 
 Configured with WAL mode, foreign keys, and transaction management.

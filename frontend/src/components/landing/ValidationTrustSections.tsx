@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/components/landing/ValidationTrustSections.tsx
+//   Role: Validation metrics, Wilson CIs, latency heatmaps, IOPA benchmarks, and FAQ sections.
+//   Used by: LandingView.tsx.
+//   Uses: data/results.json, PrivacyComputerSceneSlot.tsx.
+
 import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import resultsData from '../../data/results.json';

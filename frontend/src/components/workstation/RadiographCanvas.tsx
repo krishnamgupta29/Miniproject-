@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/components/workstation/RadiographCanvas.tsx
+//   Role: Interactive HTML5 canvas rendering radiograph, AI segmentation polygons/bboxes, IOPA keypoints, zoom/pan & calipers.
+//   Used by: DentraceStudioView.tsx.
+//   Uses: api/types.ts.
+
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { Finding } from '../../api/types';
 import {

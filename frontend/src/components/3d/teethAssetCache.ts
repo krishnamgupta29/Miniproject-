@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/components/3d/teethAssetCache.ts
+//   Role: Singleton GLTF loader cache for teeth.glb and tooth-cutaway.glb.
+//   Used by: DentalArchGLTF.tsx, ToothCutaway3D.tsx.
+//   Uses: three/examples/jsm/loaders/GLTFLoader.
+
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { TOOTH_MAPPING, NON_TOOTH_STRUCTURES, isToothMesh } from './fdiMapping';

@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/schemas/analysis.py
+#   Role: Pydantic schemas for analyze requests and inference result payloads.
+#   Used by: routes/studies.py.
+#   Uses: schemas/base.py.
+
 """Schemas for study analysis requests, execution status, and truthful findings responses."""
 
 from typing import Optional

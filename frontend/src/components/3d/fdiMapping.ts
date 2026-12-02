@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/components/3d/fdiMapping.ts
+//   Role: Maps FDI numbers (11-48) to BodyParts3D mesh names and anatomical quadrants.
+//   Used by: DentalArchGLTF.tsx, DentalArch3D.tsx.
+//   Uses: toothData.ts.
+
 /**
  * DENTRACE — Verified FDI Tooth Mapping for OrganUI teeth-3d Asset
  *

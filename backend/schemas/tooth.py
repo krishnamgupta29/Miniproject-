@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/schemas/tooth.py
+#   Role: Pydantic schemas for FDI tooth detections (11-48) and 3D/2D coordinates.
+#   Used by: routes/studies.py & schemas/study.py.
+#   Uses: schemas/base.py.
+
 """FDI two-digit tooth notation and tooth boundary schemas."""
 
 from typing import Annotated, Any, Optional

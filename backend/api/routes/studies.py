@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/api/routes/studies.py
+#   Role: Study upload, OPG/IOPA analysis trigger, study detail retrieval, image preview, and deletion endpoints.
+#   Used by: IntakeView.tsx (/api/v1/studies/upload) and DentraceStudioView.tsx (/analyze, /preview, DELETE).
+#   Uses: backend/services/study_service.py, backend/schemas/study.py.
+
 """Study management API endpoints: upload, retrieve, preview, and archive."""
 
 from pathlib import Path

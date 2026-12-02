@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/views/DocPages.tsx
+//   Role: Documentation & legal pages (/privacy, /terms, /licences, /accessibility, /security, /changelog, /models, /clinical-notice).
+//   Used by: App.tsx.
+//   Uses: data/licences.json, data/build_meta.json, DocPageLayout.tsx.
+
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { DocPageLayout } from '../components/layout/DocPageLayout';

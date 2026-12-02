@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/components/3d/scenes/IntendedArchSceneSlot.tsx
+//   Role: Landing Intended-Scope 3D arch scene slot.
+//   Used by: StatementAndIntendedSections.tsx.
+//   Uses: ScissorWebGLCanvas.tsx.
+
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { useTheme } from '../../../context/ThemeContext';

@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/api/types.ts
+//   Role: TypeScript interfaces mirroring backend Pydantic schemas (StudyDetail, Finding, Tooth, ClaimReportRequest).
+//   Used by: api/client.ts, DentraceStudioView.tsx, RadiographCanvas.tsx.
+//   Uses: N/A.
+
 /**
  * DENTRACE TypeScript API Contracts
  * Strongly typed definitions matching backend FastAPI / Pydantic models.

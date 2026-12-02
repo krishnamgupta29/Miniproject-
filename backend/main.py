@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/main.py
+#   Role: FastAPI entrypoint — lifespan Alembic migrations, CORS, CSP/security headers, and React SPA static serving.
+#   Used by: Uvicorn server (launch_dentrace.bat / scripts/launcher/launcher.py) and pytest TestClient.
+#   Uses: backend/api/router.py, backend/database/migrations.py, frontend/dist/.
+
 """DENTRACE Clinical Decision Support Engine — FastAPI Application Entry Point.
 
 Enforces:

@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/storage/file_manager.py
+#   Role: Validates uploaded radiographs (MIME, 50 MB size, OPG geometry, blur) and strips 18 DICOM PHI tags.
+#   Used by: backend/services/study_service.py.
+#   Uses: pydicom, pillow, opencv-python, backend/config.py.
+
 """Secure storage and image intake manager for DENTRACE.
 
 Enforces:

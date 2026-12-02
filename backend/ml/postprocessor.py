@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/ml/postprocessor.py
+#   Role: Decodes YOLOv8-seg / YOLO bbox ONNX tensors (NMS, mask polygon extraction, coordinate scaling).
+#   Used by: backend/ml/segmentation_engine.py and backend/ml/inference_engine.py.
+#   Uses: numpy, opencv-python.
+
 """Postprocessing routines for object detection: tensor decoding, class-aware NMS, and coordinate mapping."""
 
 from dataclasses import dataclass

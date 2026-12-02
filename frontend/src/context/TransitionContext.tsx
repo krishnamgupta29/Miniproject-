@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/context/TransitionContext.tsx
+//   Role: Smooth page-transition state provider between Landing, Intake, and Studio.
+//   Used by: App.tsx and navigation actions.
+//   Uses: React Router.
+
 import React, { createContext, useCallback, useContext, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import gsap from 'gsap';

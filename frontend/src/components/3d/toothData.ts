@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/components/3d/toothData.ts
+//   Role: Static anatomical metadata (names, arch positions, FDI codes) for 32 permanent teeth.
+//   Used by: fdiMapping.ts, anatomicalToothBuilder.ts.
+//   Uses: N/A.
+
 export interface ToothMeta {
   fdi: number;
   quadrant: number;

@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/components/layout/SiteFooter.tsx
+//   Role: Clinical boundary notice bar, navigation links, build metadata, and third-party dataset/mesh attributions.
+//   Used by: LandingView.tsx, DocPageLayout.tsx.
+//   Uses: data/build_meta.json.
+
 import React from 'react';
 import { Link } from 'react-router-dom';
 import buildMeta from '../../data/build_meta.json';

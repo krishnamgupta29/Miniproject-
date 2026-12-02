@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/schemas/finding.py
+#   Role: Pydantic schemas for pathology findings, polygons, bboxes, and CDT codes.
+#   Used by: routes/studies.py & clinical.py.
+#   Uses: schemas/base.py.
+
 """Dental anomaly finding schemas, distinguishing segmentation polygons from bounding boxes."""
 
 from enum import Enum

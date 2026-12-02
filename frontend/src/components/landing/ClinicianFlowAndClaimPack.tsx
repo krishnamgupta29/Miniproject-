@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/components/landing/ClinicianFlowAndClaimPack.tsx
+//   Role: Clinician-in-control flow and 6-page Claim Pack PDF preview carousel.
+//   Used by: LandingView.tsx.
+//   Uses: data/claim_pack_manifest.json.
+
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';

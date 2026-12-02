@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/components/landing/StatementAndIntendedSections.tsx
+//   Role: Clinical scope statement and interactive OPG/IOPA/Bitewing capability matrix.
+//   Used by: LandingView.tsx.
+//   Uses: data/capability_matrix.json, IntendedArchSceneSlot.tsx.
+
 import React, { Suspense, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';

@@ -25,7 +25,7 @@ Windows API (`GetFinalPathNameByHandleW`, `GetDiskFreeSpaceExW`) confirmed prior
 - **Image Format / Bit Depth:** All `1,000` files are 8-bit RGB JPEGs (`mode=RGB`, `bit_depth=8`).
 - **Dimensions:** `191` unique pixel sizes (`W x H`). Top resolutions: `1171x886` (`392`), `885x1167` (`152`), `1168x883` (`123`), `1168x886` (`77`), `886x1171` (`33`), `885x1168` (`15`).
 - **EXIF Metadata:** Only `Orientation` tag on `2` images; top-right stamp zones and patient identifiers are blurred/scrubbed in pixel data.
-- **Bundled Licence Files:** No `LICENSE`, `README`, or `.txt` notice exists inside `DenPAR Radiographs Dataset`; COCO JSON `licenses` fields are `None`. Academic citation & Zenodo attribution (Rasnayaka et al., *Scientific Data* **12**, 1615, 2025) notes CC BY 4.0.
+- **Bundled Licence Files:** No `LICENSE`, `README`, or `.txt` notice exists inside `DenPAR Radiographs Dataset`; COCO JSON `licenses` fields are `None`. Academic citation & Zenodo attribution (Rasnayaka et al., "DenPAR: Annotated Intra-Oral Periapical Radiographs Dataset for Machine Learning", *Scientific Data* (2025); Zenodo record 16645076) notes CC BY 4.0.
 
 ### 1.2 Annotation Formats, Classes & Tooth Identity Storage
 Each radiograph `<id>` has up to five annotation artifacts plus an Excel workbook (`Characteristics of radiographs included.xlsx`, `1,000` rows):

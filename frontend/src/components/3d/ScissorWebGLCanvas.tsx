@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/components/3d/ScissorWebGLCanvas.tsx
+//   Role: Viewport-synced Three.js canvas wrapper using ScissorContextCore.
+//   Used by: HeroSceneSlot.tsx, IntendedArchSceneSlot.tsx, PrivacyComputerSceneSlot.tsx.
+//   Uses: ScissorContextCore.ts.
+
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { useTheme } from '../../context/ThemeContext';

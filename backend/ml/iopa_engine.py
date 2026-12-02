@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/ml/iopa_engine.py
+#   Role: IOPA sub-track ONNX engine — DenPAR bone-level 5-keypoint pose (abstains <0.65), RCT-PEARL seg, and gated ResNet18 filling quality.
+#   Used by: backend/services/study_service.py when modality == 'intraoral_periapical'.
+#   Reads: config/iopa_display_gate.json and models/checkpoints/{denpar,rct_pearl,rct_filling_quality}*.onnx.
+
 """Lazy-loaded CPU ONNX inference engine for Intraoral Periapical (IOPA) radiographs.
 
 Models (FP32 defaults per Part 1 CPU benchmark):

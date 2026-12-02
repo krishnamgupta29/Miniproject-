@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/services/study_service.py
+#   Role: Core study lifecycle orchestrator — upload ingestion, modality safety guard, OPG/IOPA ONNX pipeline execution, overlay rendering, and DB persistence.
+#   Used by: backend/api/routes/studies.py.
+#   Uses: file_manager.py, model_adapter.py, backend/ml/*, database/models.py.
+
 """Study lifecycle service: registration, retrieval, archiving, and audit logging."""
 
 from datetime import datetime

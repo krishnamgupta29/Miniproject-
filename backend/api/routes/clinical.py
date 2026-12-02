@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/api/routes/clinical.py
+#   Role: Clinician review endpoints — confirm/reject/edit findings, tooth overrides, and feedback_events logging.
+#   Used by: DentraceStudioView.tsx clinician review panel.
+#   Uses: backend/services/clinical_service.py, backend/schemas/clinician.py.
+
 """Clinical Intelligence and Evidence API Endpoints for DENTRACE Level 4.
 
 Provides RESTful endpoints for:

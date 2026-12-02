@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/components/landing/HeroCariesWordmark.tsx
+//   Role: Animated 'dentrace' typographic wordmark in the landing hero.
+//   Used by: HeroSectionExact.tsx.
+//   Uses: CSS/GSAP motion.
+
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 

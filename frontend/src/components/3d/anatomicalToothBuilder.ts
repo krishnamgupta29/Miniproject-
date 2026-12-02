@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/components/3d/anatomicalToothBuilder.ts
+//   Role: Procedural fallback tooth geometry builder if GLTF mesh is unavailable.
+//   Used by: DentalArch3D.tsx.
+//   Uses: three, toothData.ts.
+
 import * as THREE from 'three';
 import * as BufferGeometryUtils from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { ToothMeta } from './toothData';

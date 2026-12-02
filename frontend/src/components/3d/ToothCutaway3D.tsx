@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/components/3d/ToothCutaway3D.tsx
+//   Role: 3D single-tooth internal cutaway viewer (tooth-cutaway.glb) in Studio.
+//   Used by: DentraceStudioView.tsx.
+//   Uses: public/models/tooth-cutaway.glb.
+
 import React, { useEffect, useRef, useState, useCallback, memo } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';

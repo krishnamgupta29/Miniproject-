@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/schemas/__init__.py
+#   Role: Exports Pydantic request/response schemas.
+#   Used by: backend/api/routes/*.py.
+#   Uses: backend/schemas/*.py.
+
 """DENTRACE Dental Data Contracts and Pydantic Schemas."""
 
 from .base import ClinicalBaseModel

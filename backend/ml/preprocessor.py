@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/ml/preprocessor.py
+#   Role: Letterbox resizing, RGB normalization, and NCHW tensor preparation for ONNX YOLO models.
+#   Used by: backend/ml/segmentation_engine.py, inference_engine.py, fdi_numbering.py.
+#   Uses: opencv-python, numpy.
+
 """Safe, aspect-ratio preserving image preprocessing and coordinate transformation for ONNX inference."""
 
 from dataclasses import dataclass

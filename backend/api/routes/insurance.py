@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/api/routes/insurance.py
+#   Role: Pre-authorization narrative drafting (/draft), editing, and ReportLab Claim Pack PDF download (/claim-pack/pdf).
+#   Used by: DentraceStudioView.tsx Claim Pack / Pre-Auth section.
+#   Uses: backend/services/clinical_service.py, backend/reporting/pdf_generator.py.
+
 """Insurance Pre-Authorization, CDT Coding, and PDF Export Endpoints for DENTRACE Level 4.
 
 Provides RESTful endpoints for:

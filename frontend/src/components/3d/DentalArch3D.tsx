@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/components/3d/DentalArch3D.tsx
+//   Role: Interactive Three.js 32-tooth FDI arch synchronized with selected findings in Studio.
+//   Used by: DentraceStudioView.tsx.
+//   Uses: DentalArchGLTF.tsx, fdiMapping.ts.
+
 import React, { useState, memo } from 'react';
 import { DentalArchGLTF } from './DentalArchGLTF';
 import { ToothCutaway3D } from './ToothCutaway3D';

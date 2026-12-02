@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/api/routes/models.py
+#   Role: Lists available ONNX models, SHA-256 verification status, and IOPA model availability (/api/v1/models/*).
+#   Used by: IntakeView.tsx & DentraceStudioView.tsx (to enable/disable IOPA and show model cards).
+#   Uses: backend/services/model_adapter.py, config/model_manifest.json.
+
 """Model registry and truthful availability status endpoints."""
 
 from fastapi import APIRouter, HTTPException, status

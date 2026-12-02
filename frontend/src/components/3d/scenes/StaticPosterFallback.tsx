@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/components/3d/scenes/StaticPosterFallback.tsx
+//   Role: Graceful fallback poster when WebGL is disabled or unavailable.
+//   Used by: 3D scene slots.
+//   Uses: N/A.
+
 import React from 'react';
 
 export interface StaticPosterFallbackProps {

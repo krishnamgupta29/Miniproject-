@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/reporting/pdf_generator.py
+#   Role: Generates multi-page ReportLab Pre-Authorization Claim Pack PDFs (raw/overlay X-ray, findings ledger, 3D ref, CDT codes, dentist sign-off).
+#   Used by: backend/api/routes/insurance.py (/claim-pack/pdf).
+#   Uses: reportlab, backend/clinical/evidence_engine.py, backend/clinical/cdt_coding.py.
+
 """Local PDF Pre-Authorization Claim Pack Generator using ReportLab.
 
 CLINICAL & REGULATORY REQUIREMENTS:
@@ -1107,141 +1112,9 @@ class LocalClaimPackPDFGenerator:
         elements.append(PageBreak())
 
     # ==============================================================================
-    # PAGE 4 (was 3): 3D ANATOMICAL SPATIAL MODEL & TISSUE CORRELATION
-    # ==============================================================================
-    elements.append(Paragraph("4. 3D Anatomical Spatial Model & Educational Reference", section_heading))
-    elements.append(HRFlowable(width="100%", thickness=1, color=c_blue, spaceBefore=3, spaceAfter=8))
-
-    # Mandatory Reference Disclaimer Banner
-    arch_disclaimer = (
-        "<b>MANDATORY ANATOMICAL DISCLAIMER:</b> "
-        "Reference 3D Dental Anatomy — Not Patient-Specific. "
-        "Rendered 3D visual geometry represents standard anatomical reference morphology. "
-        "Tissue highlights are educational correlations and do NOT constitute volumetric patient reconstructions."
-    )
-    disclaimer_box = Table([[Paragraph(arch_disclaimer, body_text)]], colWidths=[540])
-    disclaimer_box.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#f0fdf4")),
-        ("BOX", (0, 0), (-1, -1), 1, colors.HexColor("#86efac")),
-        ("TOPPADDING", (0, 0), (-1, -1), 6),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
-        ("LEFTPADDING", (0, 0), (-1, -1), 10),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 10),
-    ]))
-    elements.append(disclaimer_box)
-    elements.append(Spacer(1, 10))
-
-    # Embed 3D Snapshot: Large, Prominent Medical Framing (Height 230 pt)
-    snapshot_flowable = None
-    if snapshot_3d_bytes:
-      try:
-        snapshot_flowable = RLImage(BytesIO(snapshot_3d_bytes), width=5.0 * inch, height=2.6 * inch)
-      except Exception as ex:
-        print(f"[pdf_generator] Snapshot bytes decode error: {ex}")
-
-    if not snapshot_flowable:
-      fallback_3d_paths = [
-          "scratch/level14_analyzed_arch_1080p.png",
-          "scratch/level14_cutaway_mode_1080p.png",
-          "docs/screenshots/arch_view.png",
-      ]
-      for fp in fallback_3d_paths:
-        if os.path.exists(fp):
-          try:
-            with PILImage.open(fp) as f_img:
-              f_thumb = f_img.convert("RGB")
-              f_thumb.thumbnail((800, 480))
-              s_buf = BytesIO()
-              f_thumb.save(s_buf, format="JPEG", quality=84)
-              snapshot_flowable = RLImage(BytesIO(s_buf.getvalue()), width=5.0 * inch, height=2.6 * inch)
-            break
-          except Exception:
-            pass
-
-    if snapshot_flowable:
-      snap_table = Table([[snapshot_flowable]], colWidths=[540])
-      snap_table.setStyle(TableStyle([
-          ("ALIGN", (0, 0), (-1, -1), "CENTER"),
-          ("BOX", (0, 0), (-1, -1), 1, c_border),
-          ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#0a0d0c")),
-          ("TOPPADDING", (0, 0), (-1, -1), 6),
-          ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
-      ]))
-      elements.append(snap_table)
-    else:
-      elements.append(Paragraph("<i>[3D Anatomical Snapshot Pending — Standard Dental Arch Displayed]</i>", body_muted))
-
-    elements.append(Spacer(1, 10))
-
-    # Educational Tissue Correlation Table
-    sel_fdi = selected_fdi or (package.ai_observations[0].tooth_fdi if package.ai_observations else 16)
-    anat_name, quad_name = get_fdi_anatomical_name(sel_fdi)
-    sel_path = selected_pathology or (package.ai_observations[0].pathology_candidate.value if package.ai_observations else "Caries")
-
-    if "caries" in sel_path.lower():
-      tissue_info = "Crown Enamel (outer hydroxyapatite rod matrix) and Coronal Dentinal tubules."
-      corr_text = "Dental caries initiates via bacterial demineralization of the outer enamel prisms, progressing along dentinal tubules toward the pulp cavity. The 2D radiograph reveals coronal radiolucency; clinical visual-tactile assessment establishes cavitated versus non-cavitated boundary."
-    elif "periapical" in sel_path.lower():
-      tissue_info = "Root Apex, Apical Foramen, Cementum, and Periodontal Ligament (PDL) space."
-      corr_text = "Periapical osteolysis reflects periapical periodontitis secondary to pulpal bacterial necrosis. Clinical vitality assessment, percussion sensitivity, and apical palpation are required for definitive endodontic treatment indication."
-    elif "impacted" in sel_path.lower():
-      tissue_info = "Distal alveolar bone boundary, follicle space, and adjacent molar root contact."
-      corr_text = "Impacted teeth exhibit anomalous eruption angulation or insufficient arch space. Third molars are depicted as reference orientation markers. Bone coverage and nerve proximity require dedicated periapical or CBCT cross-sections."
-    else:
-      tissue_info = "Enamel, Dentin, and Periodontal Supporting Apparatus."
-      corr_text = "Correlative anatomical reference model illustrating typical human dental morphology. Not a patient-specific reconstruction."
-
-    is_wisdom_marker = sel_fdi in (18, 28, 38, 48)
-    ref_marker_badge = " <font color='#0284c7'><b>[Translucent Spatial Reference Marker]</b></font>" if is_wisdom_marker else ""
-
-    arch_coverage_note = (
-        "<b>Arch Structural Disclosure:</b> The 3D dental arch asset provides 28 solid anatomical teeth "
-        "(FDI 11-17, 21-27, 31-37, 41-47). Third molars (Wisdom teeth: FDI 18, 28, 38, 48) are intentionally rendered as translucent "
-        "holographic markers to indicate spatial distal position without claiming patient-specific root geometry."
-    )
-
-    edu_rows = [
-        [
-            Paragraph("<b>Active Tooth Reference:</b>", body_muted),
-            Paragraph(f"<b>FDI #{sel_fdi or 'Unassigned'}</b> — {anat_name} ({quad_name}){ref_marker_badge}", body_bold),
-        ],
-        [
-            Paragraph("<b>Target Pathology:</b>", body_muted),
-            Paragraph(f"<b>{sel_path.replace('_', ' ').title()}</b> (Synchronized Neural Detection)", body_bold),
-        ],
-        [
-            Paragraph("<b>Histological Structures:</b>", body_muted),
-            Paragraph(tissue_info, body_text),
-        ],
-        [
-            Paragraph("<b>Biological Correlation:</b>", body_muted),
-            Paragraph(corr_text, body_text),
-        ],
-        [
-            Paragraph("<b>Arch Architecture:</b>", body_muted),
-            Paragraph(arch_coverage_note, body_muted),
-        ],
-    ]
-    edu_table = Table(edu_rows, colWidths=[130, 410])
-    edu_table.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, -1), c_light_bg),
-        ("BOX", (0, 0), (-1, -1), 1, c_border),
-        ("INNERGRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#e2e8f0")),
-        ("TOPPADDING", (0, 0), (-1, -1), 5),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
-        ("LEFTPADDING", (0, 0), (-1, -1), 8),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 8),
-        ("VALIGN", (0, 0), (-1, -1), "TOP"),
-    ]))
-    elements.append(edu_table)
-
-    # END OF PAGE 3
-    elements.append(PageBreak())
-
-    # ==============================================================================
     # PAGE 4: PRE-AUTHORIZATION SUMMARY, CDT CODING & CLINICIAN ATTESTATION
     # ==============================================================================
-    elements.append(Paragraph("5. Pre-Authorization Summary, CDT Coding & Attestation", section_heading))
+    elements.append(Paragraph("4. Pre-Authorization Summary, CDT Coding & Attestation", section_heading))
     elements.append(HRFlowable(width="100%", thickness=1, color=c_blue, spaceBefore=3, spaceAfter=8))
 
     # Proposed Procedures & CDT Codes Table

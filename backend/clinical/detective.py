@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/clinical/detective.py
+#   Role: Secondary clinical consistency checks and suspicious finding heuristics.
+#   Used by: backend/services/clinical_service.py.
+#   Uses: backend/schemas/finding.py.
+
 """Missing Evidence Detective for DENTRACE Clinical Intelligence.
 
 Identifies missing documentation, examination tests, and confirmations

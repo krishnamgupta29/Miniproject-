@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/api/client.ts
+//   Role: Typed fetch wrapper for /api/v1/* endpoints (studies, clinical review, insurance drafts, models).
+//   Used by: IntakeView.tsx, DentraceStudioView.tsx.
+//   Calls: FastAPI /api/v1/*.
+
 import {
   SystemHealth,
   SystemReadiness,

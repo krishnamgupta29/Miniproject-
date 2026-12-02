@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/services/ollama_service.py
+#   Role: Loopback HTTP client for local Ollama daemon (127.0.0.1:11434, model qwen2.5:3b).
+#   Used by: backend/clinical/narrative_generator.py.
+#   Uses: httpx.
+
 """Local Ollama Service for Grounded Pre-Authorization Narrative Generation.
 
 Integrates with local Ollama daemon on http://127.0.0.1:11434.

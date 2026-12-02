@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/config.py
+#   Role: Central application settings (127.0.0.1:8000 binding, upload limits, OPG dimension rules, data dirs).
+#   Used by: backend/main.py, backend/database/connection.py, backend/storage/file_manager.py, all services.
+#   Reads: .env, DENTRACE_DATA_DIR, DENTRACE_API_KEY, DENTRACE_DEV_MODE environment variables.
+
 """Configuration management for DENTRACE Clinical Decision Support Engine.
 
 Enforces:

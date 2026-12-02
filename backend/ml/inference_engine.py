@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/ml/inference_engine.py
+#   Role: ONNX Runtime bounding-box detection engine (used for secondary Liodon screener best.onnx).
+#   Used by: backend/services/model_adapter.py and backend/services/study_service.py.
+#   Uses: onnxruntime, opencv-python, numpy.
+
 """Real ONNX Runtime model inference engine with SHA-256 integrity checks, CPU fallback, and latency tracking."""
 
 import hashlib

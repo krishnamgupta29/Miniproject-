@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/components/hero/HeroSectionExact.tsx
+//   Role: Landing hero with 3D dental arch, caries wordmark animation, and primary examination CTAs.
+//   Used by: LandingView.tsx.
+//   Uses: HeroSceneSlot.tsx, HeroCariesWordmark.tsx.
+
 import React, { useState } from 'react';
 import {
   ChevronRight,

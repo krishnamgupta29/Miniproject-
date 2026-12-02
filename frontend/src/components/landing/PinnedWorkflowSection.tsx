@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/components/landing/PinnedWorkflowSection.tsx
+//   Role: Scroll-pinned 4-step workflow showcase (Intake -> Studio -> Review -> Claim Pack).
+//   Used by: LandingView.tsx.
+//   Uses: public/assets/screenshots/story_*.webp.
+
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';

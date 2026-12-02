@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/database/migrations.py
+#   Role: Programmatic Alembic upgrade-to-head runner invoked on FastAPI startup.
+#   Used by: backend/main.py lifespan() and test fixtures.
+#   Uses: alembic.ini and alembic/versions/.
+
 """Canonical Database Schema Migration Manager using Alembic.
 
 Unifies database schema management under Alembic as the single canonical mechanism:

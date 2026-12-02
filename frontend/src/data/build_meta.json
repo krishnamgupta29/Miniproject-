@@ -8,7 +8,7 @@
   "repo_url": null,
   "issues_url": null,
   "contact_email": null,
-  "has_license_file": false,
+  "has_license_file": true,
   "commits": [
     {
       "hash": "0ac99dc",

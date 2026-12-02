@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/components/3d/scenes/PrivacyComputerSceneSlot.tsx
+//   Role: Landing Privacy & Offline Localhost 3D visual slot.
+//   Used by: ValidationTrustSections.tsx.
+//   Uses: ScissorWebGLCanvas.tsx.
+
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { useTheme } from '../../../context/ThemeContext';

@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/views/LandingView.tsx
+//   Role: Public landing & evidence page (/) — 3D Hero, Statement, Capability Matrix, Workflow, Validation Charts, FAQ.
+//   Used by: App.tsx route '/'.
+//   Uses: components/hero/*, components/landing/*, data/results.json.
+
 import React, { Suspense, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';

@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/ml/fdi_numbering.py
+#   Role: ONNX Runtime 32-class FDI tooth detector wrapper + duplicate-FDI suppression.
+#   Used by: backend/services/study_service.py for panoramic OPG tooth numbering.
+#   Uses: onnxruntime, backend/ml/preprocessor.py, backend/ml/fdi_solver.py.
+
 """Pretrained FDI tooth localization and anatomical mapping engine.
 
 Evaluates abychkov/dental-fdi-detection with truthful reporting of topological ambiguities.

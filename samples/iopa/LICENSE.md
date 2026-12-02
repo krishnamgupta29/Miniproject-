@@ -5,7 +5,7 @@ All 5 demo radiographs in this directory are taken strictly from the held-out te
 ## DenPAR Samples (`denpar_test_*.jpg` — 3 images)
 
 - **Licence:** CC BY 4.0
-- **Citation:** Rasnayaka, S., et al. (2025). DenPAR: A large-scale annotated dental periapical radiograph dataset for tooth segmentation and bone level estimation. *Scientific Data*, 12, 1615. https://doi.org/10.1038/s41597-025-04854-4
+- **Citation:** Rasnayaka et al., "DenPAR: Annotated Intra-Oral Periapical Radiographs Dataset for Machine Learning", *Scientific Data* (2025); Zenodo record 16645076. https://zenodo.org/record/16645076
 
 ## RCT-PEARL Samples (`rct_pearl_test_*.jpg` — 2 images)
 

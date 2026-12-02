@@ -11,7 +11,7 @@
 DENTRACE runs strictly offline on localhost (`127.0.0.1`) with zero external cloud egress:
 - **Panoramic OPG Pipeline:** Uses ONNX Runtime (`CPUExecutionProvider`) for 4-class pathology instance segmentation (`caries`, `deep_caries`, `periapical_lesion`, `impacted_tooth`), secondary box screening, and 32-class FDI tooth numbering (`11–48`).
 - **Intraoral Periapical (IOPA) Sub-Track:** Estimates radiographic periodontal bone loss % (`axis_proj` from 5 anatomical keypoints with confidence abstention), segments root-treated teeth and fillings, and gates filling quality advisories per [`config/iopa_display_gate.json`](config/iopa_display_gate.json).
-- **Clinical Evidence & Local SLM Drafting:** Separates AI observations from clinician confirmations in SQLite (`alembic`), generates 10-section pre-authorization drafts through local Ollama (`qwen2.5:3b`) validated by a bidirectional deterministic faithfulness checker, and exports 5-page ReportLab Claim Pack PDFs.
+- **Clinical Evidence & Local SLM Drafting:** Separates AI observations from clinician confirmations in SQLite (`alembic`), generates 10-section pre-authorization drafts through local Ollama (`qwen2.5:3b`) validated by a bidirectional deterministic faithfulness checker, and exports 6-page ReportLab Claim Pack PDFs.
 - **Workstation UI:** Single-port React 18 + Three.js (`teeth.glb` / `tooth-cutaway.glb`) application served directly by FastAPI on `http://127.0.0.1:8000`.
 
 ---
@@ -27,8 +27,8 @@ DENTRACE runs strictly offline on localhost (`127.0.0.1`) with zero external clo
 ### Step 1: Clone & Install Runtime Dependencies (ONNX-Only)
 Runtime execution requires only **ONNX Runtime + OpenCV** (`requirements.txt` — no PyTorch or Ultralytics required):
 ```powershell
-git clone <YOUR_REPOSITORY_URL>
-cd dentrace
+git clone https://github.com/krishnamgupta29/Miniproject-.git
+cd Miniproject-
 py -3.11 -m venv .venv
 .\.venv\Scripts\activate
 pip install -r requirements.txt
@@ -45,17 +45,18 @@ cd ..
 `npm run build` runs the asset allowlist verification (`scripts/check_asset_allowlist.py`), compiles TypeScript, and bundles static assets into `frontend/dist/`.
 
 ### Step 3: Unpack Pre-Packaged ONNX Model Archives
-Binary ONNX weights (`*.onnx`) are excluded from Git and distributed as release zip archives (stored locally in `C:\release\` or downloaded from GitHub Releases):
+Binary ONNX weights (`*.onnx`) are excluded from Git and distributed as release zip archives on the repository's [GitHub Releases page](https://github.com/krishnamgupta29/Miniproject-/releases):
 ```powershell
+# Download the archives from https://github.com/krishnamgupta29/Miniproject-/releases
 # Required default OPG pipeline models (61.74 MB zip):
-Expand-Archive -Path "C:\release\dentrace_models_default_v1.0.zip" -DestinationPath "." -Force
+Expand-Archive -Path "dentrace_models_default_v1.0.zip" -DestinationPath "." -Force
 .\.venv\Scripts\python.exe scripts/verify_fresh_clone_with_zip.py
 
 # Optional IOPA models (bone-level pose, RCT seg, filling quality ResNet18):
-Expand-Archive -Path "C:\release\dentrace_models_optional_iopa_v1.0.zip" -DestinationPath "." -Force
+Expand-Archive -Path "dentrace_models_optional_iopa_v1.0.zip" -DestinationPath "." -Force
 
 # Optional specialist OPG root-canal model (8024.onnx):
-Expand-Archive -Path "C:\release\dentrace_models_optional_rct_v1.0.zip" -DestinationPath "." -Force
+Expand-Archive -Path "dentrace_models_optional_rct_v1.0.zip" -DestinationPath "." -Force
 ```
 Full SHA-256 checksums and provenance details are documented in [`docs/MODELS.md`](docs/MODELS.md).
 
@@ -142,15 +143,15 @@ Full methodology, hardware configuration (`Intel Core i5-13420H` CPU, `ONNX Runt
 
 ## 6. Licensing & Documentation Index
 
-- **Source Code Licence:** No top-level `LICENSE` file has been selected yet (`LICENCE_CHOICE` pending maintainer decision).
+- **Source Code Licence:** Source code: AGPL-3.0; model weights, datasets and samples keep their own licences; several are non-commercial; not legal advice. See [`LICENSE`](LICENSE).
 - **Third-Party Licences:** Model weights and datasets keep their upstream terms — see [`NOTICE.md`](NOTICE.md) and [`docs/MODELS.md`](docs/MODELS.md). Key terms:
   - **DENTEX** (OPG training data & sample OPGs): Zenodo record 7812323 lists CC BY 4.0; some project pages list CC BY-NC-SA; this project follows the stricter terms: attribution, non-commercial use, share-alike.
-  - **DenPAR** (IOPA bone-level pose data): CC BY 4.0 — Rasnayaka et al., Scientific Data 12, 1615 (2025).
+  - **DenPAR** (IOPA bone-level pose data): CC BY 4.0 — Rasnayaka et al., "DenPAR: Annotated Intra-Oral Periapical Radiographs Dataset for Machine Learning", Scientific Data (2025); Zenodo record 16645076.
   - **RCT-PEARL** (IOPA root canal data): CC BY 4.0 — Zenodo record 24033967.
   - **Liodon screener**: CC BY-NC 4.0. **Nsitnov 8024**: Apache-2.0. **Qwen2.5-3B**: Qwen Research License Agreement (Non-Commercial). **3D mesh**: CC BY-SA 2.1 Japan. **Fonts**: OFL-1.1.
 - **Citations:**
   - Hamamci et al. (2023). DENTEX. *arXiv:2305.19112* & *arXiv:2303.06500*. Zenodo: https://zenodo.org/record/7812323
-  - Rasnayaka et al. (2025). DenPAR. *Scientific Data*, 12, 1615. https://doi.org/10.1038/s41597-025-04854-4
+  - Rasnayaka et al., "DenPAR: Annotated Intra-Oral Periapical Radiographs Dataset for Machine Learning", Scientific Data (2025); Zenodo record 16645076.
   - RCT-PEARL. Zenodo record 24033967. https://zenodo.org/record/24033967
 - **Further Reading:**
   - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)

@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/components/landing/AnatomyAtlasPlate.tsx
+//   Role: Interactive anatomical & pathology reference plate with real DENTEX sample crops.
+//   Used by: LandingView.tsx.
+//   Uses: public/assets/screenshots/crop_*.webp.
+
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';

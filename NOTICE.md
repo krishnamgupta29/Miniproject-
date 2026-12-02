@@ -7,7 +7,7 @@ DENTRACE was created as an academic prototype by **Team XYNPASE** at GLA Univers
 - **Keshav Pundhir** (backend and AI integration)
 - **Hariom** (frontend, testing and documentation)
 
-The source code licence for this repository is pending author specification (`LICENCE_CHOICE` not yet set). This file does not constitute legal advice; consult qualified legal counsel.
+Source code: AGPL-3.0; model weights, datasets and samples keep their own licences; several are non-commercial; not legal advice. See [`LICENSE`](LICENSE).
 
 ---
 
@@ -26,7 +26,7 @@ The source code licence for this repository is pending author specification (`LI
 | **Nsitnov 8024 Seg** (`models/checkpoints/8024.onnx`, `8024_int8.onnx`) | Optional OPG root-canal segmenter | nsitnov/8024-yolov8-model | Apache-2.0 | https://huggingface.co/nsitnov/8024-yolov8-model | 2026-11-29 (licence taken from project notes, unverified offline) |
 | **abychkov FDI Detector** (`dental_fdi.onnx` — not in release; MODEL_UNAVAILABLE) | 32-tooth FDI localization (unused fallback) | abychkov/dental-fdi-detection | Open Community / Educational (licence taken from project notes, unverified offline) | https://huggingface.co/abychkov/dental-fdi-detection | 2026-11-29 |
 | **BoneLoss-PAN769** (`boneloss_pan769.onnx` — not in release; UNSUPPORTED) | Alveolar bone loss — blocked/unsupported | academic-dental/BoneLoss-PAN769 | Academic Research Only (licence taken from project notes, unverified offline) | https://github.com/academic-dental/BoneLoss-PAN769 | 2026-11-29 |
-| **DenPAR Dataset & Sample IOPAs** (`samples/iopa/denpar_test_*.jpg`, `denpar_yolov8n_pose_960_fp32.onnx`) | IOPA periodontal bone-level keypoint pose | Rasnayaka et al., Scientific Data 12, 1615 (2025) | CC BY 4.0 | https://doi.org/10.1038/s41597-025-04854-4 | 2026-11-29 (licence taken from project notes, unverified offline) |
+| **DenPAR Dataset & Sample IOPAs** (`samples/iopa/denpar_test_*.jpg`, `denpar_yolov8n_pose_960_fp32.onnx`) | IOPA periodontal bone-level keypoint pose | Rasnayaka et al., "DenPAR: Annotated Intra-Oral Periapical Radiographs Dataset for Machine Learning", Scientific Data (2025); Zenodo record 16645076 | CC BY 4.0 | https://zenodo.org/record/16645076 | 2026-11-29 (licence taken from project notes, unverified offline) |
 | **RCT-PEARL Dataset & Models** (`samples/iopa/rct_pearl_test_*.jpg`, `rct_pearl_yolov8n_seg_640_fp32.onnx`) | IOPA root canal segmentation | Zenodo record 24033967 | CC BY 4.0 | https://zenodo.org/record/24033967 | 2026-11-29 (licence taken from project notes, unverified offline) |
 | **Filling Quality Classifier** (`rct_filling_quality_resnet18_fp32.onnx`) | IOPA obturation quality advisory | torchvision ResNet18 (IMAGENET1K_V1) + RCT-PEARL fine-tune | BSD-3-Clause (torchvision code); ImageNet non-commercial research terms (pretraining weights); CC BY 4.0 (RCT-PEARL fine-tune data) | https://github.com/pytorch/vision | 2026-11-29 (licence taken from project notes, unverified offline) |
 | **Local SLM Narrative Engine** (`qwen2.5:3b`) | Pre-authorization narrative drafting via Ollama | Alibaba Cloud / Qwen | Qwen Research License Agreement (Non-Commercial — verified offline via `ollama show qwen2.5:3b --license` on 2026-11-29) | https://huggingface.co/Qwen/Qwen2.5-3B | 2026-11-29 ✓ verified offline |
@@ -42,7 +42,7 @@ The source code licence for this repository is pending author specification (`LI
 - Zenodo record: https://zenodo.org/record/7812323
 
 **DenPAR (IOPA periapical bone-level pose):**
-- Rasnayaka, S., et al. (2025). DenPAR: A large-scale annotated dental periapical radiograph dataset for tooth segmentation and bone level estimation. *Scientific Data*, 12, 1615. https://doi.org/10.1038/s41597-025-04854-4
+- Rasnayaka et al., "DenPAR: Annotated Intra-Oral Periapical Radiographs Dataset for Machine Learning", Scientific Data (2025); Zenodo record 16645076. https://zenodo.org/record/16645076
 
 **RCT-PEARL (IOPA root canal segmentation):**
 - Zenodo record 24033967. https://zenodo.org/record/24033967

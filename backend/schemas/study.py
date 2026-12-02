@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/schemas/study.py
+#   Role: Pydantic schemas for study upload, metadata, modality enum, and detail responses.
+#   Used by: routes/studies.py.
+#   Uses: schemas/base.py, finding.py, tooth.py.
+
 """Study and radiograph intake schemas."""
 
 from datetime import datetime

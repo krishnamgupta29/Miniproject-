@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/database/models.py
+#   Role: SQLAlchemy 2.0 ORM schema (9 tables: studies, radiographs, teeth, findings, model_runs, confirmations, insurance_drafts, audit_events, feedback_events).
+#   Used by: All backend/services/*.py and Alembic migrations.
+#   Uses: sqlalchemy.orm.DeclarativeBase.
+
 """SQLAlchemy 2.0 Declarative ORM models for DENTRACE Clinical Decision Support Engine.
 
 Covers full clinical lifecycle:

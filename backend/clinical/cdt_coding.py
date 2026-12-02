@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/clinical/cdt_coding.py
+#   Role: Maps confirmed dental pathologies & IOPA findings to demo CDT procedure codes (e.g., D2391, D3330, D4341).
+#   Used by: backend/services/clinical_service.py and backend/reporting/pdf_generator.py.
+#   Reads: config/cdt_demo.json.
+
 """ADA CDT Demonstrative Coding Layer for Academic Decision Support.
 
 LEGAL & CLINICAL BOUNDARIES:

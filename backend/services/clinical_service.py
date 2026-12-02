@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/services/clinical_service.py
+#   Role: Orchestrates clinician finding review, feedback_events persistence, CDT assignment, and narrative draft generation.
+#   Used by: backend/api/routes/clinical.py and backend/api/routes/insurance.py.
+#   Uses: database/models.py, clinical/cdt_coding.py, clinical/narrative_generator.py.
+
 """Clinical Evidence, Insurance Pre-Authorization, and Audit Service for DENTRACE Level 4.
 
 Coordinates:

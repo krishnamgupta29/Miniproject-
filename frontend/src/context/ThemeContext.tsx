@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/context/ThemeContext.tsx
+//   Role: Light/Dark clinical theme provider synced to CSS custom properties.
+//   Used by: App.tsx, SiteHeader.tsx, LandingView.tsx, DentraceStudioView.tsx.
+//   Uses: styles/theme.css.
+
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
 type Theme = 'light' | 'dark';

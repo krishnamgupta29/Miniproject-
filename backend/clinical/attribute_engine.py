@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/clinical/attribute_engine.py
+#   Role: Rule-based clinical attributes, urgency scoring, and OPG suspected root-canal / bone-loss heuristics.
+#   Used by: backend/services/study_service.py and backend/clinical/evidence_engine.py.
+#   Uses: backend/schemas/finding.py.
+
 """Clinical Attributes Engine for DENTRACE.
 
 Implements authoritative, deterministic clinical rules for:

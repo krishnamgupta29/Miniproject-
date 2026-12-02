@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/clinical/narrative_generator.py
+#   Role: Generates 10-section insurance pre-authorization narratives via local Ollama (qwen2.5:3b) or deterministic template fallback.
+#   Used by: backend/services/clinical_service.py (/api/v1/insurance/studies/{id}/draft).
+#   Uses: backend/services/ollama_service.py, backend/clinical/faithfulness.py.
+
 """Deterministic Narrative Generator and Clinical Template Engine for DENTRACE.
 
 Provides:

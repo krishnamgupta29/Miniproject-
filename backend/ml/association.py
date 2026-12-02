@@ -1,3 +1,8 @@
+# [DENTRACE CODE MAP] backend/ml/association.py
+#   Role: Spatial IoU and centroid-containment matching that pairs pathology masks/boxes to FDI teeth (11-48).
+#   Used by: backend/services/study_service.py after OPG segmentation + FDI inference.
+#   Uses: numpy.
+
 """
 Tooth-Pathology Association Engine.
 

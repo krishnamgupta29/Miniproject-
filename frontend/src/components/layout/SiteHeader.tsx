@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/components/layout/SiteHeader.tsx
+//   Role: Top navigation bar, theme toggle, and Start Examination CTA.
+//   Used by: LandingView.tsx, DocPageLayout.tsx.
+//   Uses: ThemeContext.
+
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTheme } from '../../context/ThemeContext';
