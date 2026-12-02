@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/views/DentraceStudioView.tsx
+//   Role: Main clinical workstation (/workstation, /studio) — OPG/IOPA overlay canvas, 3D arch sync, findings review, narrative & PDF Claim Pack.
+//   Used by: App.tsx routes '/workstation' & '/studio'.
+//   Uses: api/client.ts, RadiographCanvas.tsx, DentalArch3D.tsx.
+
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
@@ -1081,14 +1086,13 @@ export const DentraceStudioView: React.FC = () => {
                   <span style={{ fontSize: '12px', color: '#DC2626', fontWeight: 600 }}>*</span>
                 </div>
                 <p style={{ fontSize: '12.5px', color: TEXT_MUTED, margin: '0 0 16px 0' }}>
-                  Safety constraint: OPG-trained neural models will only run on supported Panoramic OPG scans. Bitewing radiographs are restricted to manual calipers inspection.
+                  Safety constraint: OPG-trained neural models run on Panoramic OPG scans; IOPA models run on Intraoral Periapical scans.
                 </p>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '12px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px' }}>
                   {[
                     { id: 'panoramic_opg', label: 'Panoramic OPG', sub: 'DENTEX Supported', disabled: false },
                     { id: 'intraoral_periapical', label: 'Periapical (IOPA)', sub: iopaAvailable ? 'Bone Level + RCT Seg' : 'Models Unavailable', disabled: !iopaAvailable },
-                    { id: 'bitewing', label: 'Bitewing', sub: 'Restricted — OPG Only', disabled: true },
                     { id: 'unknown', label: 'Unknown / Other', sub: 'Requires Review', disabled: true },
                   ].map((m) => {
                     const isSelected = selectedModality === m.id;

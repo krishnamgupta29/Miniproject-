@@ -1,3 +1,8 @@
+// [DENTRACE CODE MAP] frontend/src/views/IntakeView.tsx
+//   Role: Case intake & radiograph staging screen (/intake) — patient metadata, OPG/IOPA selector, file upload.
+//   Used by: App.tsx route '/intake'.
+//   Calls: /api/v1/studies/upload and /api/v1/models/iopa-availability.
+
 import React, { useState, useRef, useEffect } from 'react';
 import { api } from '../api/client';
 import { useTheme } from '../context/ThemeContext';
@@ -425,16 +430,6 @@ export const IntakeView: React.FC = () => {
                       : 'IOPA ONNX checkpoints missing or failed SHA-256 verification.'}
                   </p>
                 </div>
-
-                <div className="modality-card disabled" title="Bitewing radiographs are currently restricted">
-                  <div className="modality-header">
-                    <span className="modality-name">Bitewing Radiograph</span>
-                    <span className="modality-status-tag blocked">RESTRICTED</span>
-                  </div>
-                  <p className="modality-note">
-                    Blocked by modality safety guard: DENTRACE detection models are trained strictly on panoramic OPGs.
-                  </p>
-                </div>
               </div>
             </fieldset>
 
@@ -571,10 +566,6 @@ export const IntakeView: React.FC = () => {
                 ) : (
                   <span className="summary-sec-val empty">No image attached</span>
                 )}
-              </div>
-
-              <div className="summary-mandatory-notice">
-                <strong>NOTICE:</strong> Draft for dentist review. Not a diagnosis. All AI segmentations and FDI tooth numbers require physical clinician sign-off.
               </div>
 
               <button
