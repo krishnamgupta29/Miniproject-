@@ -1114,6 +1114,7 @@ class LocalClaimPackPDFGenerator:
     # ==============================================================================
     # PAGE 4: PRE-AUTHORIZATION SUMMARY, CDT CODING & CLINICIAN ATTESTATION
     # ==============================================================================
+    sel_fdi = selected_fdi or (package.ai_observations[0].tooth_fdi if package.ai_observations else 16)
     elements.append(Paragraph("4. Pre-Authorization Summary, CDT Coding & Attestation", section_heading))
     elements.append(HRFlowable(width="100%", thickness=1, color=c_blue, spaceBefore=3, spaceAfter=8))
 
