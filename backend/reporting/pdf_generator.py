@@ -660,10 +660,12 @@ class LocalClaimPackPDFGenerator:
     elements.append(Paragraph("1. Panoramic Radiograph Comparative Evaluation", section_heading))
     elements.append(HRFlowable(width="100%", thickness=1, color=c_blue, spaceBefore=3, spaceAfter=8))
 
-    # Locate full-resolution original radiograph from storage directory first
+    # Locate full-resolution original radiograph from configured storage directory first
     import glob as _glob
+    from backend.config import settings
     high_res_path = None
     storage_patterns = [
+        os.path.join(str(settings.STORAGE_DIR), f"{package.study_id}_*"),
         os.path.join("C:/mini/data/storage", f"{package.study_id}_*"),
         os.path.join("D:/mini/data/storage", f"{package.study_id}_*"),
         os.path.join("data/storage", f"{package.study_id}_*"),
@@ -684,7 +686,7 @@ class LocalClaimPackPDFGenerator:
                 arr = np.max(arr) - arr
               min_v, max_v = float(np.min(arr)), float(np.max(arr))
               norm_arr = ((arr - min_v) / (max_v - min_v) * 255.0).astype(np.uint8) if max_v > min_v else np.zeros_like(arr, dtype=np.uint8)
-              dicom_png = os.path.join("C:/mini/data/storage", f"{package.study_id}_highres_dicom.png")
+              dicom_png = os.path.join(str(settings.STORAGE_DIR), f"{package.study_id}_highres_dicom.png")
               PILImage.fromarray(norm_arr).save(dicom_png, format="PNG")
               high_res_path = dicom_png
               break
@@ -700,6 +702,7 @@ class LocalClaimPackPDFGenerator:
     preview_img_path = high_res_path
     if not preview_img_path:
       preview_candidates = [
+          os.path.join(str(settings.PREVIEW_DIR), f"{package.study_id}_preview.png"),
           os.path.join("C:/mini/data/previews", f"{package.study_id}_preview.png"),
           os.path.join("data/previews", f"{package.study_id}_preview.png"),
           os.path.join("C:/mini/data/studies", package.study_id, "original.png"),
@@ -994,7 +997,7 @@ class LocalClaimPackPDFGenerator:
         # Determine storage path (full-resolution) vs preview
         # Use the original storage file for best crop quality if available
         crop_source_path = preview_img_path
-        storage_dir = os.path.join(os.path.dirname(preview_img_path).replace("previews", "storage"))
+        storage_dir = str(settings.STORAGE_DIR)
         if package.study_id:
             # Try to find full-res file: storage/{study_id}_*.png
             import glob as _glob
